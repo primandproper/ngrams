@@ -111,18 +111,20 @@ func TestLoad(T *testing.T) {
 
 		dir := t.TempDir()
 		writeFiles(t, dir, map[string]string{
-			"raw/en/enable1.txt":          "cat\ncats\ndog\ngrue\nhwan\nshit\n",
-			"raw/en/en_50k.txt":           "cat 100\ngrue 70\nhwan 60\nshit 50\ndog 5\nzzz 1\n",
+			"raw/en/enable1.txt":          "cat\ncats\nkerb\ndog\ngrue\nhwan\nshit\n",
+			"raw/en/en_full.txt":          "cat 100\ngrue 70\nhwan 60\nkerb 55\nshit 50\ndog 5\nzzz 1\n",
 			"blocklists/en.txt":           "# comment\ngrue\n\n",
 			"blocklists/en-profanity.txt": "# comment\nshit\n",
 			"blocklists/other.txt":        "",
 			"exclusions/en.txt":           "# comment\nhwan\n",
+			"removals/en.txt":             "# comment\nkerb\n",
 		})
 
 		lex, err := Load("en", &Config{
 			DataDir:      filepath.Join(dir, "raw"),
 			BlocklistDir: filepath.Join(dir, "blocklists"),
 			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
 			MinCount:     20,
 		})
 		must.NoError(t, err)
@@ -146,6 +148,11 @@ func TestLoad(T *testing.T) {
 
 		_, common = lex.Count("dog")
 		must.False(t, common)
+
+		isWord, _ = lex.Lookup("kerb")
+		must.False(t, isWord, must.Sprint("a removed word isn't a word"))
+		_, common = lex.Count("kerb")
+		must.False(t, common)
 	})
 
 	T.Run("drops english plurals and past tenses from answers", func(t *testing.T) {
@@ -155,9 +162,10 @@ func TestLoad(T *testing.T) {
 		words := "bake\nbaked\nbos\nboss\ncat\ncats\nfree\nfreed\nbed\n"
 		writeFiles(t, dir, map[string]string{
 			"raw/en/enable1.txt": words,
-			"raw/en/en_50k.txt":  strings.ReplaceAll(words, "\n", " 100\n"),
+			"raw/en/en_full.txt": strings.ReplaceAll(words, "\n", " 100\n"),
 			"blocklists/en.txt":  "",
 			"exclusions/en.txt":  "",
+			"removals/en.txt":    "",
 
 			"blocklists/en-profanity.txt": "",
 		})
@@ -166,6 +174,7 @@ func TestLoad(T *testing.T) {
 			DataDir:      filepath.Join(dir, "raw"),
 			BlocklistDir: filepath.Join(dir, "blocklists"),
 			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
 			MinCount:     20,
 		})
 		must.NoError(t, err)
@@ -180,10 +189,11 @@ func TestLoad(T *testing.T) {
 		dir := t.TempDir()
 		writeFiles(t, dir, map[string]string{
 			"raw/es/es_MX.aff":   spanishAff,
-			"raw/es/es_MX.dic":   "6\ncanción/S\njoder/J\nvivir/X\ndad\nMéxico\nguzmán/S\n",
+			"raw/es/es_MX.dic":   "7\ncanción/S\njoder/J\nvivir/X\ndad\nMéxico\nguzmán/S\nfútbol\n",
 			"raw/es/es_full.txt": "canción 300\ncancion 10\njoder 200\ndad 90\ncanciones 50\nméxico 80\nguzmán 70\n",
 			"blocklists/es.txt":  "",
 			"exclusions/es.txt":  "guzmán\n",
+			"removals/es.txt":    "fútbol\n",
 
 			"blocklists/es-profanity.txt": "joder\n",
 		})
@@ -192,6 +202,7 @@ func TestLoad(T *testing.T) {
 			DataDir:      filepath.Join(dir, "raw"),
 			BlocklistDir: filepath.Join(dir, "blocklists"),
 			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
 			MinCount:     20,
 		})
 		must.NoError(t, err)
@@ -215,6 +226,8 @@ func TestLoad(T *testing.T) {
 		must.False(t, isWord, must.Sprint("capitalized stem dropped"))
 		isWord, _ = lex.Lookup("guzman")
 		must.True(t, isWord, must.Sprint("an excluded stem is still a word"))
+		isWord, _ = lex.Lookup("futbol")
+		must.False(t, isWord, must.Sprint("a removed word isn't a word"))
 	})
 
 	T.Run("keeps a form blocked for everyone when a profane stem shares it", func(t *testing.T) {
@@ -227,6 +240,7 @@ func TestLoad(T *testing.T) {
 			"raw/es/es_full.txt": "comer 300\ncomen 200\n",
 			"blocklists/es.txt":  "comen\n",
 			"exclusions/es.txt":  "",
+			"removals/es.txt":    "",
 
 			"blocklists/es-profanity.txt": "comer\n",
 		})
@@ -235,6 +249,7 @@ func TestLoad(T *testing.T) {
 			DataDir:      filepath.Join(dir, "raw"),
 			BlocklistDir: filepath.Join(dir, "blocklists"),
 			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
 			MinCount:     20,
 		})
 		must.NoError(t, err)
@@ -254,6 +269,7 @@ func TestLoad(T *testing.T) {
 			"raw/es/es_full.txt": "verá 500\nvera 10\nseré 300\n",
 			"blocklists/es.txt":  "",
 			"exclusions/es.txt":  "",
+			"removals/es.txt":    "",
 
 			"blocklists/es-profanity.txt": "",
 		})
@@ -262,6 +278,7 @@ func TestLoad(T *testing.T) {
 			DataDir:      filepath.Join(dir, "raw"),
 			BlocklistDir: filepath.Join(dir, "blocklists"),
 			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
 			MinCount:     20,
 		})
 		must.NoError(t, err)
@@ -282,6 +299,7 @@ func TestLoad(T *testing.T) {
 			"raw/es/es_full.txt": "el 900\ncl 175\nño 100\n",
 			"blocklists/es.txt":  "",
 			"exclusions/es.txt":  "",
+			"removals/es.txt":    "",
 
 			"blocklists/es-profanity.txt": "",
 		})
@@ -290,6 +308,7 @@ func TestLoad(T *testing.T) {
 			DataDir:      filepath.Join(dir, "raw"),
 			BlocklistDir: filepath.Join(dir, "blocklists"),
 			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
 			MinCount:     20,
 		})
 		must.NoError(t, err)
@@ -325,7 +344,7 @@ func TestLoad(T *testing.T) {
 		dir := t.TempDir()
 		writeFiles(t, dir, map[string]string{
 			"raw/en/enable1.txt": "cat\n",
-			"raw/en/en_50k.txt":  "cat 100\n",
+			"raw/en/en_full.txt": "cat 100\n",
 			"blocklists/en.txt":  "",
 
 			"blocklists/en-profanity.txt": "",
@@ -335,6 +354,7 @@ func TestLoad(T *testing.T) {
 			DataDir:      filepath.Join(dir, "raw"),
 			BlocklistDir: filepath.Join(dir, "blocklists"),
 			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
 			MinCount:     20,
 		})
 		must.Error(t, err)
@@ -345,11 +365,12 @@ func TestLoad(T *testing.T) {
 
 		dir := t.TempDir()
 		writeFiles(t, dir, map[string]string{
-			"blocklists/en.txt": "", "blocklists/en-profanity.txt": "", "exclusions/en.txt": "",
+			"blocklists/en.txt": "", "blocklists/en-profanity.txt": "", "exclusions/en.txt": "", "removals/en.txt": "",
 		})
 
 		_, err := Load("en", &Config{
 			DataDir: dir, BlocklistDir: filepath.Join(dir, "blocklists"), ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir: filepath.Join(dir, "removals"),
 		})
 		must.Error(t, err)
 	})

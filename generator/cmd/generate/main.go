@@ -34,6 +34,7 @@ func run(args []string) error {
 	dataDir := fs.String("data", "../data/raw", "directory holding the downloaded source data")
 	blocklistDir := fs.String("blocklists", "../data/blocklists", "directory holding <lang>.txt and <lang>-profanity.txt blocklists")
 	exclusionDir := fs.String("exclusions", "../data/exclusions", "directory holding <lang>.txt lists of words kept out of targets and answers")
+	removalDir := fs.String("removals", "../data/removals", "directory holding <lang>.txt lists of dictionary words a language doesn't accept")
 	out := fs.String("out", "../data/bank/puzzles.json", "where to write the bank")
 	guessDir := fs.String("guesses", "../data/bank/guesses", "where to write each word size's accepted guesses")
 	langs := fs.String("langs", "en,es", "comma-separated languages")
@@ -50,7 +51,8 @@ func run(args []string) error {
 	steps := fs.Int("steps", 150, "moves per hill climb")
 	minCommon := fs.Int("min-common", 40, "fewest common words a good board has")
 	maxCommon := fs.Int("max-common", 80, "most common words a good board has")
-	minCount := fs.Int("min-count", 20, "fewest subtitle occurrences for a found word to count as common")
+	minCounts := fs.String("min-counts", "en=100,es=20",
+		"comma-separated lang=count pairs: the fewest subtitle occurrences for a found word to count as common")
 	ban := fs.String("ban", "", "comma-separated fragments never used as tiles")
 	review := fs.Bool("print", false, "print every board for review")
 	verbose := fs.Bool("v", false, "log every board as it's built")
@@ -77,6 +79,10 @@ func run(args []string) error {
 		return err
 	}
 	pangramSizes, err := parseInts(*pangramNs)
+	if err != nil {
+		return err
+	}
+	minCount, err := parseCounts(*minCounts)
 	if err != nil {
 		return err
 	}
@@ -120,8 +126,13 @@ func run(args []string) error {
 	lexicons := map[string]*lexicon.Lexicon{}
 	for _, lang := range splitList(*langs) {
 		loadStarted := time.Now()
+		count, ok := minCount[lang]
+		if !ok {
+			return fmt.Errorf("no -min-counts entry for %s", lang)
+		}
 		lex, loadErr := lexicon.Load(lang, &lexicon.Config{
-			DataDir: *dataDir, BlocklistDir: *blocklistDir, ExclusionDir: *exclusionDir, MinCount: *minCount,
+			DataDir: *dataDir, BlocklistDir: *blocklistDir, ExclusionDir: *exclusionDir, RemovalDir: *removalDir,
+			MinCount: count,
 		})
 		if loadErr != nil {
 			return fmt.Errorf("loading %s: %w", lang, loadErr)
@@ -265,6 +276,23 @@ func parseInts(s string) ([]int, error) {
 			return nil, fmt.Errorf("parsing size %q: %w", item, err)
 		}
 		out = append(out, n)
+	}
+	return out, nil
+}
+
+// parseCounts reads comma-separated lang=count pairs.
+func parseCounts(s string) (map[string]int, error) {
+	out := map[string]int{}
+	for _, item := range splitList(s) {
+		lang, countText, ok := strings.Cut(item, "=")
+		if !ok {
+			return nil, fmt.Errorf("parsing count %q: want lang=count", item)
+		}
+		count, err := strconv.Atoi(countText)
+		if err != nil {
+			return nil, fmt.Errorf("parsing count %q: %w", item, err)
+		}
+		out[lang] = count
 	}
 	return out, nil
 }

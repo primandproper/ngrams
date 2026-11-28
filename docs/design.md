@@ -292,7 +292,7 @@ generator/   Go module: word list processing, puzzle generation, bank output
 ios/         Xcode project
 android/     Gradle project: :core (rules, plain Kotlin) and :app (Compose)
 testdata/    cases the iOS and Android tests both run
-data/        per-language source word lists, blocklists and exclusions, generated bank
+data/        per-language source word lists, blocklists, exclusions and removals, generated bank
 docs/        this file
 ```
 
@@ -355,10 +355,15 @@ per-language config.
   stems produce them (`tené`, `adquiríais`, `dadle`). The generator drops those rules and stems
   by name, and fails if a dictionary update removes one, so a renamed rule can't sneak back.
 - Commonness: subtitle word counts from hermitdave/FrequencyWords (OpenSubtitles 2018), not
-  Google Books Ngram. English reads the top 50k list. Spanish reads the full list (1.2M lines),
-  since the 50k list misses rare but standard inflections (`untó`, `vencía`); the dictionary
-  filters out the junk in its tail. In both languages targets come only from the top 50k
-  ranks, and a found word counts as common at 20 or more occurrences.
+  Google Books Ngram. Both languages read the full list (1.7M lines in English, 1.2M in
+  Spanish), since the 50k list misses rare but standard inflections (`untó`, `vencía`); the
+  dictionary filters out the junk in its tail. In both languages targets come only from the
+  top 50k ranks. A found word counts as common at 100 or more occurrences in English and 20
+  or more in Spanish.
+- English read the 50k list until 2026-11-27, which set its bar at that list's last count,
+  159, whatever the flag said: INVERT (154) and IRREVERENT (134) were bonus pangrams. The bar
+  is 100 and not Spanish's 20 because a common pangram is one the star demands, and below
+  100 the English counts fill with names and obscure words (THALER, WIDGEON, FOLDEROL).
 - Blocklists: two per language, in `data/blocklists/`. Offensive words are excluded from
   answers and targets, and the board search penalizes boards that can spell them. A board
   that still can lists them apart from its scoring words, and spelling one gets "How dare you"
@@ -387,6 +392,11 @@ per-language config.
   also mean a Spanish word can only be blocked with its whole family: mamar takes mamá with
   it and violar takes viola, so their vulgar forms (mame, violen) stay unblocked until the
   list supports exact forms.
+- Removals: one list per language, in `data/removals/`, of dictionary words the language
+  doesn't accept at all. ENABLE carries British spellings, and British subtitles make them
+  common: HONOURING was a `tiles` target (2026-11-26). The English list is seeded from
+  VarCon's British-only spellings and pruned by hand; the file's header has the rule.
+  British spellings Americans also write (THEATRE, GREY) are exclusions instead.
 - Exclusions: one list per language, in `data/exclusions/`, of real words that are never
   answers or targets but stay valid guesses and found words. Subtitle counts are lowercased,
   so a name or foreign word ranks as common whenever the dictionary carries a rare word

@@ -28,7 +28,7 @@ fetch() {
 }
 
 fetch "${GITHUB_RAW}/dolph/dictionary/${DOLPH_DICTIONARY_SHA}/enable1.txt" "${RAW_DIR}/en/enable1.txt"
-fetch "${GITHUB_RAW}/hermitdave/FrequencyWords/${FREQUENCY_WORDS_SHA}/content/2018/en/en_50k.txt" "${RAW_DIR}/en/en_50k.txt"
+fetch "${GITHUB_RAW}/hermitdave/FrequencyWords/${FREQUENCY_WORDS_SHA}/content/2018/en/en_full.txt" "${RAW_DIR}/en/en_full.txt"
 
 fetch "${GITHUB_RAW}/LibreOffice/dictionaries/${LIBREOFFICE_DICTIONARIES_SHA}/es/es_MX.aff" "${RAW_DIR}/es/es_MX.aff"
 fetch "${GITHUB_RAW}/LibreOffice/dictionaries/${LIBREOFFICE_DICTIONARIES_SHA}/es/es_MX.dic" "${RAW_DIR}/es/es_MX.dic"

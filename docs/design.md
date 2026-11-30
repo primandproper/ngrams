@@ -406,6 +406,11 @@ per-language config.
   know their everyday sense. Only the pools were read, so a board target outside them can
   still be a name. English entries are exact forms and Spanish ones stems, as in the
   blocklists (2026-11-20).
+- The exclusions also hold words of hatred and atrocity (NAZI, LYNCH, GENOCIDE, VIOLACIÓN):
+  NAZI was a Password answer in both languages (2026-11-29 and 30). They aren't blocked,
+  since they're neither slurs nor swearing and finding one unprompted is the player's
+  choice; a puzzle just never asks for one. Words of ordinary violence, sex and drugs
+  (MURDER, NAKED, HEROIN) were left in.
 
 ### `word` puzzles
 

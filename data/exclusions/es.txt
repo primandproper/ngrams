@@ -136,3 +136,33 @@ voila
 volvo
 weber
 zapata
+
+# Hatred and atrocity. Real words, and fine to find, but a daily puzzle never asks for
+# them: NAZI was a Password answer (2026-11-29).
+apartheid
+esclava
+esclavitud
+esclavizar
+esclavo
+fascismo
+fascista
+genocidio
+hitleriano
+holocausto
+incesto
+linchamiento
+linchar
+nazi
+nazismo
+neonazi
+neonazismo
+racismo
+racista
+suicidar
+suicidio
+terrorismo
+terrorista
+violación
+violada
+violado
+violar

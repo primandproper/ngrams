@@ -97,6 +97,8 @@ app_store:
       • Tiles: a board ends once there are no words left to find, and tells you when every hidden word would earn the star.
       • Finishing a puzzle takes you back to home.
       • Names and foreign words no longer turn up as answers.
+      • English puzzles are American English: British spellings are no longer answers or accepted words.
+      • Pangram: more everyday words count as pangrams toward the star, instead of as bonus ones.
     version_release: Manually release this version
     # ITSAppUsesNonExemptEncryption is false in the Info.plist, so the form doesn't ask.
     export_compliance: No non-exempt encryption
@@ -152,6 +154,8 @@ app_store:
         • Fichas: el tablero termina cuando ya no quedan palabras por encontrar, y te avisa cuando todas las palabras ocultas alcanzarían para la estrella.
         • Al terminar un reto regresas al inicio.
         • Los nombres propios y las palabras extranjeras ya no aparecen como respuestas.
+        • Los retos en inglés usan inglés americano: la ortografía británica ya no aparece como respuesta ni se acepta.
+        • Pangrama: más palabras de uso común cuentan como pangramas para la estrella, en lugar de como extra.
 
   app_review:
     # Name, email, and phone (international format, leading +) go in the form, not this public

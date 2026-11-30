@@ -608,7 +608,6 @@ cory
 cosh
 coss
 cost
-cosy
 cote
 cots
 coup
@@ -1210,7 +1209,6 @@ gams
 gamy
 gane
 gang
-gaol
 gape
 gaps
 gapy
@@ -1380,7 +1378,6 @@ hack
 hade
 hadj
 haed
-haem
 haen
 haes
 haet
@@ -1749,7 +1746,6 @@ kent
 kepi
 keps
 kept
-kerb
 kerf
 kern
 keto
@@ -3488,7 +3484,6 @@ type
 typo
 typp
 typy
-tyre
 tyro
 tzar
 udos

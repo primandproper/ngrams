@@ -1,6 +1,6 @@
 // Package lexicon loads one language's word data: every valid word, how common each is,
 // which are blocked or excluded, which blocked words a player can unlock, and which are fair
-// to use as targets and answers.
+// to use as targets and answers. Words on a language's removal list aren't words at all.
 package lexicon
 
 import (
@@ -16,7 +16,7 @@ import (
 )
 
 // targetRank is how far down its frequency list a word can sit and still be a target.
-// It matches the 50k lists the prototype started with, so a longer list changes only
+// It matches the 50k lists the prototype started with, so the full lists change only
 // which found words count as common.
 const targetRank = 50000
 
@@ -41,6 +41,9 @@ type (
 		// ExclusionDir holds <lang>.txt lists of real words that are never targets or answers:
 		// names and foreign words the frequency list counts as common.
 		ExclusionDir string
+		// RemovalDir holds <lang>.txt lists of dictionary words the language doesn't accept at
+		// all: spellings from another dialect.
+		RemovalDir string
 		// MinCount is the fewest subtitle occurrences for a word to count as common.
 		MinCount int
 	}
@@ -64,7 +67,8 @@ func New(display map[string]string, freq map[string]int, blocked, profane map[st
 	return l
 }
 
-// Load reads a supported language's dictionary, frequency list, blocklists, and exclusions.
+// Load reads a supported language's dictionary, frequency list, blocklists, exclusions, and
+// removals.
 // BlocklistDir holds two lists per language: <lang>.txt, words blocked for everyone, and
 // <lang>-profanity.txt, words blocked until a player turns curse words on.
 func Load(lang string, cfg *Config) (*Lexicon, error) {
@@ -81,11 +85,16 @@ func Load(lang string, cfg *Config) (*Lexicon, error) {
 		return nil, err
 	}
 
+	removed, err := loadWordList(filepath.Join(cfg.RemovalDir, lang+".txt"))
+	if err != nil {
+		return nil, err
+	}
+
 	switch lang {
 	case "en":
-		return loadEnglish(filepath.Join(cfg.DataDir, "en"), cfg.MinCount, blocked, profane, excluded)
+		return loadEnglish(filepath.Join(cfg.DataDir, "en"), cfg.MinCount, blocked, profane, excluded, removed)
 	case "es":
-		return loadSpanish(filepath.Join(cfg.DataDir, "es"), cfg.MinCount, blocked, profane, excluded)
+		return loadSpanish(filepath.Join(cfg.DataDir, "es"), cfg.MinCount, blocked, profane, excluded, removed)
 	default:
 		return nil, fmt.Errorf("unsupported language %q", lang)
 	}
@@ -186,9 +195,9 @@ func loadWordList(path string) (map[string]bool, error) {
 	return words, nil
 }
 
-// loadEnglish reads ENABLE and its frequency list. A word on both blocklists stays blocked
-// for everyone.
-func loadEnglish(dir string, minCount int, never, profane, excluded map[string]bool) (*Lexicon, error) {
+// loadEnglish reads ENABLE, less the removed words, and its frequency list. A word on both
+// blocklists stays blocked for everyone.
+func loadEnglish(dir string, minCount int, never, profane, excluded, removed map[string]bool) (*Lexicon, error) {
 	blocked := maps.Clone(never)
 	unlockable := map[string]bool{}
 	for word := range profane {
@@ -200,7 +209,7 @@ func loadEnglish(dir string, minCount int, never, profane, excluded map[string]b
 
 	display := map[string]string{}
 	err := eachLine(filepath.Join(dir, "enable1.txt"), func(_ int, line string) error {
-		if word, ok := Fold(strings.TrimSpace(line)); ok {
+		if word, ok := Fold(strings.TrimSpace(line)); ok && !removed[word] {
 			display[word] = word
 		}
 		return nil
@@ -209,7 +218,7 @@ func loadEnglish(dir string, minCount int, never, profane, excluded map[string]b
 		return nil, err
 	}
 
-	freq, top, err := loadFrequencies(filepath.Join(dir, "en_50k.txt"), display, minCount)
+	freq, top, err := loadFrequencies(filepath.Join(dir, "en_full.txt"), display, minCount)
 	if err != nil {
 		return nil, err
 	}

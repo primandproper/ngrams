@@ -167,7 +167,6 @@ aeries
 aerify
 aerily
 aerobe
-aerugo
 aether
 afeard
 affair
@@ -528,7 +527,6 @@ aplomb
 apneal
 apneas
 apneic
-apnoea
 apodal
 apogee
 apollo
@@ -547,7 +545,6 @@ arabic
 arable
 aramid
 arbors
-arbour
 arbute
 arcade
 arcana
@@ -564,7 +561,6 @@ arctic
 ardebs
 ardent
 ardors
-ardour
 arecas
 arenas
 areola
@@ -610,7 +606,6 @@ arming
 armlet
 armors
 armory
-armour
 armpit
 armure
 arnica
@@ -1013,7 +1008,6 @@ battle
 battue
 baubee
 bauble
-baulks
 baulky
 bawbee
 bawdry
@@ -1113,7 +1107,6 @@ behest
 behind
 behold
 behoof
-behove
 behowl
 beiges
 beings
@@ -1316,7 +1309,6 @@ bishop
 bisons
 bisque
 bister
-bistre
 bistro
 biters
 biting
@@ -2196,7 +2188,6 @@ cental
 center
 centos
 centra
-centre
 centum
 ceorls
 cerate
@@ -2303,7 +2294,6 @@ chelae
 chelas
 chemic
 chemos
-cheque
 cherry
 cherts
 cherty
@@ -2616,7 +2606,6 @@ coding
 codlin
 codons
 coedit
-coelom
 coempt
 coerce
 coeval
@@ -2668,7 +2657,6 @@ coloni
 colons
 colony
 colors
-colour
 colter
 colugo
 column
@@ -2825,9 +2813,6 @@ coseys
 coshed
 cosher
 coshes
-cosied
-cosier
-cosies
 cosign
 cosily
 cosine
@@ -3713,7 +3698,6 @@ dolman
 dolmas
 dolmen
 dolors
-dolour
 domain
 domine
 doming
@@ -4205,7 +4189,6 @@ enrapt
 enrich
 enrobe
 enroll
-enrols
 enroot
 enserf
 ensign
@@ -4452,8 +4435,6 @@ faders
 fadged
 fadges
 fading
-faecal
-faeces
 faenas
 faerie
 fagins
@@ -4545,7 +4526,6 @@ fauves
 favela
 favism
 favors
-favour
 fawned
 fawner
 faxing
@@ -4646,7 +4626,6 @@ fiasco
 fibbed
 fibber
 fibers
-fibres
 fibril
 fibrin
 fibula
@@ -4873,10 +4852,7 @@ fodgel
 foehns
 foeman
 foemen
-foetal
 foetid
-foetor
-foetus
 fogbow
 fogdog
 fogeys
@@ -4980,7 +4956,6 @@ foyers
 fozier
 fracas
 fracti
-fraena
 frails
 fraise
 framed
@@ -5070,7 +5045,6 @@ fugued
 fugues
 fuhrer
 fulcra
-fulfil
 fulgid
 fulham
 fullam
@@ -5102,7 +5076,6 @@ furfur
 furies
 furled
 furler
-furore
 furors
 furred
 furrow
@@ -5222,8 +5195,6 @@ gannet
 ganofs
 ganoid
 gantry
-gaoled
-gaoler
 gapers
 gaping
 gapped
@@ -5536,7 +5507,6 @@ goggly
 goglet
 goings
 goiter
-goitre
 golden
 golder
 golems
@@ -5612,7 +5582,6 @@ grails
 grains
 grainy
 gramas
-gramme
 gramps
 grands
 grange
@@ -5716,7 +5685,6 @@ grower
 growls
 growly
 growth
-groyne
 grubby
 grudge
 gruels
@@ -5825,9 +5793,6 @@ hadjes
 hadjis
 hadron
 haeing
-haemal
-haemic
-haemin
 haeres
 haffet
 haffit
@@ -6205,7 +6170,6 @@ honing
 honked
 honker
 honors
-honour
 hooded
 hoodie
 hoodoo
@@ -6310,7 +6274,6 @@ hummed
 hummer
 hummus
 humors
-humour
 humped
 humphs
 humvee
@@ -6550,7 +6513,6 @@ inspan
 instal
 instar
 instep
-instil
 insult
 insure
 intact
@@ -6591,13 +6553,11 @@ iodide
 iodids
 iodine
 iodins
-iodise
 iodism
 iodize
 iodous
 iolite
 ionics
-ionise
 ionium
 ionize
 ionone
@@ -6943,7 +6903,6 @@ kenned
 kennel
 kepped
 keppen
-kerbed
 kerfed
 kermes
 kermis
@@ -7137,7 +7096,6 @@ labial
 labile
 labium
 labors
-labour
 labret
 labrum
 lacers
@@ -7543,7 +7501,6 @@ lithia
 lithic
 lithos
 litmus
-litres
 litten
 litter
 little
@@ -7739,7 +7696,6 @@ lushly
 lusted
 luster
 lustra
-lustre
 luteal
 lutein
 luteum
@@ -8005,7 +7961,6 @@ mazuma
 mbiras
 meadow
 meager
-meagre
 mealie
 meaner
 meanie
@@ -8115,7 +8070,6 @@ metier
 meting
 metope
 metred
-metres
 metric
 metros
 mettle
@@ -8395,10 +8349,7 @@ mottes
 mottle
 mottos
 moujik
-moulds
-mouldy
 moulin
-moults
 mounds
 mounts
 mourns
@@ -8712,7 +8663,6 @@ niseis
 niters
 nitery
 nitons
-nitres
 nitric
 nitrid
 nitril
@@ -8903,9 +8853,7 @@ odious
 odists
 odiums
 odored
-odours
 odyles
-oedema
 oeuvre
 offals
 offcut
@@ -9413,7 +9361,6 @@ pedals
 pedant
 pedate
 peddle
-pedlar
 pedler
 pedros
 peeing
@@ -9767,7 +9714,6 @@ plisse
 ploidy
 plonks
 plotty
-plough
 plover
 plowed
 plower
@@ -10966,7 +10912,6 @@ righto
 rights
 righty
 rigors
-rigour
 riling
 rilled
 rilles
@@ -11102,7 +11047,6 @@ rotten
 rotter
 rottes
 rotund
-rouble
 rouche
 rouens
 rouged
@@ -11179,7 +11123,6 @@ rumens
 rumina
 rummer
 rumors
-rumour
 rumple
 rumply
 rumpus
@@ -11334,7 +11277,6 @@ santur
 sapors
 sapota
 sapote
-sapour
 sapped
 sapper
 sarans
@@ -11388,7 +11330,6 @@ savins
 savior
 savors
 savory
-savour
 savoys
 sawers
 sawfly
@@ -12708,7 +12649,6 @@ stopes
 storax
 stored
 stores
-storey
 storks
 storms
 stormy
@@ -13474,7 +13414,6 @@ tirled
 tisane
 tissue
 titans
-titbit
 titers
 titfer
 tithed
@@ -13485,7 +13424,6 @@ titled
 titles
 titman
 titmen
-titres
 titter
 tittle
 tittup
@@ -13802,7 +13740,6 @@ tulles
 tumble
 tumefy
 tumors
-tumour
 tumped
 tumuli
 tumult
@@ -14275,7 +14212,6 @@ valise
 valkyr
 valley
 valors
-valour
 valses
 valued
 valuer
@@ -14298,7 +14234,6 @@ vanned
 vanner
 vapors
 vapory
-vapour
 varied
 varier
 varies
@@ -14426,7 +14361,6 @@ viewed
 viewer
 vigils
 vigors
-vigour
 viking
 vilely
 vilest
@@ -14559,7 +14493,6 @@ wagged
 wagger
 waggle
 waggly
-waggon
 waging
 wagons
 wahine
@@ -15098,7 +15031,6 @@ zaddik
 zaffar
 zaffer
 zaffir
-zaffre
 zaftig
 zagged
 zaikai

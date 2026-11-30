@@ -1,0 +1,3 @@
+# Spanish removals. One word per line; # starts a comment.
+#
+# Dictionary words the Mexican word list doesn't accept at all. Entries are exact forms.

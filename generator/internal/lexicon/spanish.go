@@ -67,7 +67,7 @@ func spanishWord(form string) (string, bool) {
 // Answers further need affix flags: the flagless stems are mostly irregular conjugations
 // and abbreviations (seré, podrán, dpto), and a stem displays as the dictionary spells
 // it rather than as its most common homograph (vera, not verá).
-func loadSpanish(dir string, minCount int, never, profane, excluded map[string]bool) (*Lexicon, error) {
+func loadSpanish(dir string, minCount int, never, profane, excluded, removed map[string]bool) (*Lexicon, error) {
 	affixes, err := parseFile(filepath.Join(dir, "es_MX.aff"), hunspell.ParseAffixes)
 	if err != nil {
 		return nil, err
@@ -92,7 +92,7 @@ func loadSpanish(dir string, minCount int, never, profane, excluded map[string]b
 			continue
 		}
 		stem, ok := spanishWord(entries[i].Stem)
-		if ok {
+		if ok && !removed[stem] {
 			stems[stem] = struct{}{}
 			if len(entries[i].Flags) > 0 {
 				flagged[stem] = entries[i].Stem
@@ -102,7 +102,7 @@ func loadSpanish(dir string, minCount int, never, profane, excluded map[string]b
 		stemProfane := ok && profane[stem]
 		affixes.Expand(entries[i].Stem, entries[i].Flags, func(form string) {
 			word, valid := spanishWord(form)
-			if !valid {
+			if !valid || removed[word] {
 				return
 			}
 			if _, seen := display[word]; !seen {

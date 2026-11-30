@@ -590,7 +590,6 @@ batts
 battu
 batty
 bauds
-baulk
 bawds
 bawdy
 bawls
@@ -2287,7 +2286,6 @@ enoki
 enols
 enorm
 enows
-enrol
 ensky
 ensue
 enter
@@ -2512,7 +2510,6 @@ fezes
 fiars
 fiats
 fiber
-fibre
 fices
 fiche
 fichu
@@ -2847,7 +2844,6 @@ ganev
 gangs
 ganja
 ganof
-gaols
 gaped
 gaper
 gapes
@@ -3867,7 +3863,6 @@ kench
 kendo
 kenos
 kepis
-kerbs
 kerfs
 kerne
 kerns
@@ -4238,7 +4233,6 @@ litas
 liter
 lithe
 litho
-litre
 lived
 liven
 liver
@@ -4499,7 +4493,6 @@ mated
 mater
 mates
 matey
-maths
 matin
 matte
 matts
@@ -4582,7 +4575,6 @@ meter
 metes
 meths
 metis
-metre
 metro
 mewed
 mewls
@@ -4758,8 +4750,6 @@ motto
 motts
 mouch
 moues
-mould
-moult
 mound
 mount
 mourn
@@ -5086,7 +5076,6 @@ odeum
 odist
 odium
 odors
-odour
 odyle
 odyls
 ofays
@@ -7577,7 +7566,6 @@ titer
 tithe
 titis
 title
-titre
 tizzy
 toads
 toady
@@ -7846,7 +7834,6 @@ typic
 typos
 typps
 tyred
-tyres
 tyros
 tythe
 tzars

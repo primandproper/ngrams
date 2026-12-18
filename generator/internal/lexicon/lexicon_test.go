@@ -183,6 +183,34 @@ func TestLoad(T *testing.T) {
 		must.SliceLen(t, 9, lex.Targets())
 	})
 
+	T.Run("drops english -es and -ies plurals from answers", func(t *testing.T) {
+		t.Parallel()
+
+		dir := t.TempDir()
+		words := "buzz\nbuzzes\ncopy\ncopies\nglass\nglasses\nseries\ntax\ntaxes\nwash\nwashes\n"
+		writeFiles(t, dir, map[string]string{
+			"raw/en/enable1.txt": words,
+			"raw/en/en_full.txt": strings.ReplaceAll(words, "\n", " 100\n"),
+			"blocklists/en.txt":  "",
+			"exclusions/en.txt":  "",
+			"removals/en.txt":    "",
+
+			"blocklists/en-profanity.txt": "",
+		})
+
+		lex, err := Load("en", &Config{
+			DataDir:      filepath.Join(dir, "raw"),
+			BlocklistDir: filepath.Join(dir, "blocklists"),
+			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
+			MinCount:     20,
+		})
+		must.NoError(t, err)
+
+		must.Eq(t, []string{"buzz", "copy", "glass", "series", "tax", "wash"}, lex.Answers())
+		must.SliceLen(t, 11, lex.Targets())
+	})
+
 	T.Run("loads spanish, dropping voseo and vosotros", func(t *testing.T) {
 		t.Parallel()
 

@@ -422,8 +422,10 @@ from the full dictionary.
 Answers are base forms, which neither dictionary marks directly:
 
 - English drops a target that is another word plus "s", "ed", or "d" (CATS, BAKED, FREED),
-  except words ending in "ss". ENABLE has no lemmas, so this guesses, and it also drops some
-  base forms (NEED, from NEE). Gerunds (TIRING, ASKING) stay.
+  except words ending in "ss". It also drops "es" after s, x, z, ch, or sh (TAXES, WASHES)
+  and "ies" for "y" (COPIES, LADIES), which were answers until 2026-12-18. ENABLE has no
+  lemmas, so this guesses, and it also drops some base forms (NEED, from NEE; RICHES, from
+  RICH). Gerunds (TIRING, ASKING) stay.
 - Spanish takes the `.dic` stems that carry affix flags. The flagless ones are mostly
   irregular conjugations and abbreviations (seré, podrán, dpto). A stem displays as the
   dictionary spells it rather than as its most common homograph (vera, not verá), which also

@@ -238,9 +238,10 @@ func loadEnglish(dir string, minCount int, never, profane, excluded, removed map
 }
 
 // englishInflection reports whether word looks like a plural or past tense of another
-// word: a stem plus "s", "ed", or "d". ENABLE carries no lemmas, so this guesses, and it
-// drops some base forms (need, from nee) along with the inflections. Words ending in
-// "ss" are never plurals.
+// word: a stem plus "s", "ed", or "d", a stem ending in s, x, z, ch, or sh plus "es"
+// (taxes, washes), or a stem ending in "y" with "ies" in its place (copies). ENABLE
+// carries no lemmas, so this guesses, and it drops some base forms (need, from nee;
+// riches, from rich) along with the inflections. Words ending in "ss" are never plurals.
 func englishInflection(word string, display map[string]string) bool {
 	isWord := func(stem string) bool {
 		_, ok := display[stem]
@@ -251,12 +252,28 @@ func englishInflection(word string, display map[string]string) bool {
 	case strings.HasSuffix(word, "ss"):
 		return false
 	case strings.HasSuffix(word, "s"):
+		if stem, ok := strings.CutSuffix(word, "ies"); ok && isWord(stem+"y") {
+			return true
+		}
+		if stem, ok := strings.CutSuffix(word, "es"); ok && hasSibilantEnding(stem) && isWord(stem) {
+			return true
+		}
 		return isWord(strings.TrimSuffix(word, "s"))
 	case strings.HasSuffix(word, "ed"):
 		return isWord(strings.TrimSuffix(word, "ed")) || isWord(strings.TrimSuffix(word, "d"))
 	default:
 		return false
 	}
+}
+
+// hasSibilantEnding reports whether a stem takes "es" rather than "s" to form its plural.
+func hasSibilantEnding(stem string) bool {
+	for _, ending := range []string{"s", "x", "z", "ch", "sh"} {
+		if strings.HasSuffix(stem, ending) {
+			return true
+		}
+	}
+	return false
 }
 
 // loadFrequencies reads a "word count" list, most common first, keeping only words

@@ -128225,7 +128225,7 @@
           {"word":"vitrine","points":7},
           {"word":"vive","points":1}
         ]},
-        {"lang":"en","kind":"pangram","letters":["a","b","c","i","j","k","r","t"],"center":"a","pangrams":["jackrabbit"],"n":8,"target_score":149,"words":[
+        {"lang":"en","kind":"pangram","letters":["a","b","c","i","j","k","r","t"],"center":"a","pangrams":["jackrabbit"],"n":8,"target_score":153,"words":[
           {"word":"abaca","points":5},
           {"word":"abaci","points":5},
           {"word":"aback","points":5},
@@ -128236,6 +128236,7 @@
           {"word":"acta","points":1},
           {"word":"airt","points":1},
           {"word":"ajar","points":1},
+          {"word":"arabic","points":6},
           {"word":"arabica","points":7},
           {"word":"arak","points":1},
           {"word":"arctic","points":6},
@@ -137836,6 +137837,7 @@
           {"word":"finks","tiles":[17,4],"points":2},
           {"word":"finos","tiles":[17,16],"points":2},
           {"word":"gerent","tiles":[20,18],"points":2},
+          {"word":"german","tiles":[20,12],"points":2},
           {"word":"limey","tiles":[8,1],"points":2},
           {"word":"limos","tiles":[8,16],"points":2},
           {"word":"manger","tiles":[12,20],"points":2},
@@ -157129,7 +157131,7 @@
           {"word":"tilt","points":1},
           {"word":"tilth","points":5}
         ]},
-        {"lang":"en","kind":"pangram","letters":["a","b","c","i","l","o","p","r"],"center":"a","pangrams":["parabolic"],"n":8,"target_score":232,"words":[
+        {"lang":"en","kind":"pangram","letters":["a","b","c","i","l","o","p","r"],"center":"a","pangrams":["parabolic"],"n":8,"target_score":236,"words":[
           {"word":"aalii","points":5},
           {"word":"abaca","points":5},
           {"word":"abaci","points":5},
@@ -157150,6 +157152,7 @@
           {"word":"apocopic","points":8},
           {"word":"appal","points":5},
           {"word":"appall","points":6},
+          {"word":"arabic","points":6},
           {"word":"arabica","points":7},
           {"word":"araroba","points":7},
           {"word":"arbor","points":5},
@@ -184991,7 +184994,7 @@
         {"lang":"en","kind":"word","answer":"hard","n":4},
         {"lang":"en","kind":"word","answer":"class","n":5},
         {"lang":"en","kind":"word","answer":"hybrid","n":6},
-        {"lang":"en","kind":"pangram","letters":["a","e","g","m","n","r"],"center":"m","pangrams":["germane","manager","manger"],"n":6,"target_score":122,"words":[
+        {"lang":"en","kind":"pangram","letters":["a","e","g","m","n","r"],"center":"m","pangrams":["germane","manager","manger"],"n":6,"target_score":131,"words":[
           {"word":"agama","points":5},
           {"word":"agma","points":1},
           {"word":"amarna","points":6},
@@ -185015,6 +185018,7 @@
           {"word":"garagemen","points":16},
           {"word":"gemmae","points":6},
           {"word":"germ","points":1},
+          {"word":"german","points":13},
           {"word":"germane","points":14},
           {"word":"germen","display":"germén","points":6},
           {"word":"gram","points":1},
@@ -212204,7 +212208,7 @@
           {"word":"vivaria","points":7},
           {"word":"vive","points":1}
         ]},
-        {"lang":"en","kind":"pangram","letters":["a","e","g","m","n","p","r","t"],"center":"g","pangrams":["pentagram"],"n":8,"target_score":389,"words":[
+        {"lang":"en","kind":"pangram","letters":["a","e","g","m","n","p","r","t"],"center":"g","pangrams":["pentagram"],"n":8,"target_score":394,"words":[
           {"word":"agama","points":5},
           {"word":"agamete","points":7},
           {"word":"agapae","points":6},
@@ -212293,6 +212297,7 @@
           {"word":"gent","points":1},
           {"word":"gerent","points":6},
           {"word":"germ","points":1},
+          {"word":"german","points":6},
           {"word":"germane","points":7},
           {"word":"germen","display":"germén","points":6},
           {"word":"geta","points":1},
@@ -225322,7 +225327,7 @@
           {"word":"utterer","points":7},
           {"word":"xerox","points":5}
         ]},
-        {"lang":"en","kind":"pangram","letters":["a","b","c","d","e","g","i","r"],"center":"b","pangrams":["birdcage"],"n":8,"target_score":309,"words":[
+        {"lang":"en","kind":"pangram","letters":["a","b","c","d","e","g","i","r"],"center":"b","pangrams":["birdcage"],"n":8,"target_score":313,"words":[
           {"word":"abaca","points":5},
           {"word":"abaci","points":5},
           {"word":"abbe","display":"abbé","points":1},
@@ -225341,6 +225346,7 @@
           {"word":"acerb","points":5},
           {"word":"acerber","points":7},
           {"word":"acerbic","points":7},
+          {"word":"arabic","points":6},
           {"word":"arabica","points":7},
           {"word":"ardeb","points":5},
           {"word":"baaed","points":5},
@@ -235176,6 +235182,7 @@
           {"word":"saws","tiles":[10,16],"points":2},
           {"word":"scab","tiles":[14,1],"points":2},
           {"word":"scar","tiles":[14,15],"points":2},
+          {"word":"arabic","tiles":[15,1,19],"points":4},
           {"word":"arable","tiles":[15,1,2],"points":4},
           {"word":"arrows","tiles":[15,8,16],"points":4},
           {"word":"interned","tiles":[9,12,17],"points":4},

@@ -531,6 +531,7 @@ apples
 appose
 aprons
 aptest
+arabic
 arable
 aramid
 arbors
@@ -5224,6 +5225,7 @@ geoids
 gerahs
 gerbil
 gerent
+german
 germen
 gerund
 gestes

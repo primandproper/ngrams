@@ -23,14 +23,15 @@ const targetRank = 50000
 type (
 	// Lexicon is one language's word data, all keyed by folded spelling.
 	Lexicon struct {
-		_       struct{}          `json:"-"`
-		display map[string]string // folded → spelling shown to the player
-		freq    map[string]int    // folded → subtitle count; absent means obscure
-		blocked map[string]bool   // valid, but never a target, and boards avoid them
-		profane map[string]bool   // blocked words a player can turn on: swearing, not slurs
-		words   []string          // sorted, every valid word
-		targets []string          // sorted, words fair to use as targets
-		answers []string          // sorted, targets in base form, fair to use as word answers
+		_        struct{}          `json:"-"`
+		display  map[string]string // folded → spelling shown to the player
+		freq     map[string]int    // folded → subtitle count; absent means obscure
+		blocked  map[string]bool   // valid, but never a target, and boards avoid them
+		profane  map[string]bool   // blocked words a player can turn on: swearing, not slurs
+		excluded map[string]bool   // valid, but a puzzle never asks for them
+		words    []string          // sorted, every valid word
+		targets  []string          // sorted, words fair to use as targets
+		answers  []string          // sorted, targets in base form, fair to use as word answers
 	}
 
 	// Config says where a language's data lives and how to judge commonness.
@@ -51,15 +52,17 @@ type (
 
 // New builds a lexicon from folded words. display maps every valid word to the spelling
 // shown to the player, freq holds the common words' counts, profane words must be blocked,
-// and targets must be valid words. Every target is also an answer.
-func New(display map[string]string, freq map[string]int, blocked, profane map[string]bool, targets []string) *Lexicon {
+// excluded words must not be targets, and targets must be valid words. Every target is also
+// an answer.
+func New(display map[string]string, freq map[string]int, blocked, profane, excluded map[string]bool, targets []string) *Lexicon {
 	l := &Lexicon{
-		display: display,
-		freq:    freq,
-		blocked: blocked,
-		profane: profane,
-		words:   slices.Sorted(maps.Keys(display)),
-		targets: slices.Clone(targets),
+		display:  display,
+		freq:     freq,
+		blocked:  blocked,
+		profane:  profane,
+		excluded: excluded,
+		words:    slices.Sorted(maps.Keys(display)),
+		targets:  slices.Clone(targets),
 	}
 	slices.Sort(l.targets)
 	l.answers = l.targets
@@ -117,6 +120,12 @@ func (l *Lexicon) Count(word string) (int, bool) {
 // Blocked reports whether a word is valid but offensive.
 func (l *Lexicon) Blocked(word string) bool {
 	return l.blocked[word]
+}
+
+// Excluded reports whether a word is valid but never asked for: not a target, an answer,
+// or a pangram a star needs.
+func (l *Lexicon) Excluded(word string) bool {
+	return l.excluded[word]
 }
 
 // Profane reports whether a blocked word is one a player can turn on.
@@ -230,7 +239,7 @@ func loadEnglish(dir string, minCount int, never, profane, excluded, removed map
 		}
 	}
 
-	lex := New(display, freq, blocked, unlockable, targets)
+	lex := New(display, freq, blocked, unlockable, excluded, targets)
 	lex.answers = slices.DeleteFunc(slices.Clone(lex.targets), func(word string) bool {
 		return englishInflection(word, display)
 	})
@@ -238,9 +247,12 @@ func loadEnglish(dir string, minCount int, never, profane, excluded, removed map
 }
 
 // englishInflection reports whether word looks like a plural or past tense of another
-// word: a stem plus "s", "ed", or "d". ENABLE carries no lemmas, so this guesses, and it
-// drops some base forms (need, from nee) along with the inflections. Words ending in
-// "ss" are never plurals.
+// word: a stem plus "s", "ed", or "d", a stem ending in s, x, z, ch, sh, or o plus "es"
+// (taxes, heroes), a stem ending in "y" with "ies" or "ied" in its place (copies,
+// copied), or a stem with its last consonant doubled before "ed" (tipped). ENABLE
+// carries no lemmas, so this guesses, and it drops some base forms (need, from nee;
+// riches, from rich; rugged, from rug) along with the inflections. Words ending in "ss"
+// are never plurals.
 func englishInflection(word string, display map[string]string) bool {
 	isWord := func(stem string) bool {
 		_, ok := display[stem]
@@ -251,12 +263,36 @@ func englishInflection(word string, display map[string]string) bool {
 	case strings.HasSuffix(word, "ss"):
 		return false
 	case strings.HasSuffix(word, "s"):
+		if stem, ok := strings.CutSuffix(word, "ies"); ok && isWord(stem+"y") {
+			return true
+		}
+		if stem, ok := strings.CutSuffix(word, "es"); ok && takesES(stem) && isWord(stem) {
+			return true
+		}
 		return isWord(strings.TrimSuffix(word, "s"))
 	case strings.HasSuffix(word, "ed"):
-		return isWord(strings.TrimSuffix(word, "ed")) || isWord(strings.TrimSuffix(word, "d"))
+		if stem, ok := strings.CutSuffix(word, "ied"); ok && isWord(stem+"y") {
+			return true
+		}
+		stem := strings.TrimSuffix(word, "ed")
+		if doubled := len(stem) >= 2 && stem[len(stem)-1] == stem[len(stem)-2]; doubled &&
+			!strings.ContainsRune("aeiou", rune(stem[len(stem)-1])) && isWord(stem[:len(stem)-1]) {
+			return true
+		}
+		return isWord(stem) || isWord(strings.TrimSuffix(word, "d"))
 	default:
 		return false
 	}
+}
+
+// takesES reports whether a stem takes "es" rather than "s" to form its plural.
+func takesES(stem string) bool {
+	for _, ending := range []string{"s", "x", "z", "ch", "sh", "o"} {
+		if strings.HasSuffix(stem, ending) {
+			return true
+		}
+	}
+	return false
 }
 
 // loadFrequencies reads a "word count" list, most common first, keeping only words

@@ -135,7 +135,6 @@ adnexa
 adnoun
 adobes
 adobos
-adonis
 adopts
 adored
 adorer
@@ -202,7 +201,6 @@ agenda
 agenes
 agents
 aggers
-aggies
 aggros
 aghast
 agings
@@ -264,14 +262,12 @@ ajugas
 akelas
 akenes
 akimbo
-alamos
 alands
 alanin
 alants
 alanyl
 alarms
 alarum
-alaska
 alated
 alates
 albata
@@ -287,7 +283,6 @@ alcove
 alders
 aldols
 aldose
-aldrin
 alegar
 alephs
 alerts
@@ -307,7 +302,6 @@ alight
 aligns
 alined
 aliner
-alines
 aliped
 aliyah
 aliyas
@@ -357,7 +351,6 @@ alpine
 alsike
 altars
 alters
-althea
 aludel
 alulae
 alular
@@ -398,7 +391,6 @@ amidic
 amidin
 amidol
 amidst
-amigas
 amigos
 amines
 aminic
@@ -512,7 +504,6 @@ aortal
 aortas
 aortic
 aoudad
-apache
 apathy
 apercu
 apexes
@@ -529,7 +520,6 @@ apneas
 apneic
 apodal
 apogee
-apollo
 apolog
 appall
 appals
@@ -586,7 +576,6 @@ argyll
 arhats
 arider
 aridly
-ariels
 aright
 ariled
 ariose
@@ -699,7 +688,6 @@ ataxia
 ataxic
 atelic
 atlatl
-atmans
 atolls
 atomic
 atonal
@@ -835,7 +823,6 @@ baboos
 babuls
 baccae
 bached
-baches
 backed
 backer
 backup
@@ -898,7 +885,6 @@ balsas
 bamboo
 bammed
 banana
-bancos
 banded
 bander
 bandit
@@ -946,7 +932,6 @@ barium
 barked
 barker
 barley
-barlow
 barman
 barmen
 barmie
@@ -1047,7 +1032,6 @@ becalm
 became
 becaps
 becked
-becket
 beckon
 beclog
 become
@@ -1149,7 +1133,6 @@ bender
 bendys
 benign
 bennes
-bennet
 bennis
 benumb
 benzal
@@ -1161,9 +1144,7 @@ berate
 bereft
 berets
 berime
-berlin
 bermes
-bertha
 berths
 beryls
 beseem
@@ -1255,7 +1236,6 @@ bikies
 biking
 bikini
 bilboa
-bilbos
 bilged
 bilges
 bilked
@@ -1263,7 +1243,6 @@ bilker
 billed
 biller
 billet
-billie
 billon
 billow
 bimahs
@@ -1281,7 +1260,6 @@ binits
 binned
 binocs
 biogas
-biogen
 biomes
 bionic
 bionts
@@ -1457,12 +1435,9 @@ bonged
 bongos
 bonier
 boning
-bonita
 bonito
 bonked
-bonnes
 bonnet
-bonnie
 bonsai
 bonzer
 bonzes
@@ -1476,7 +1451,6 @@ boogie
 boohoo
 booing
 booked
-booker
 bookie
 boomed
 boomer
@@ -1516,7 +1490,6 @@ bosons
 bosque
 bossed
 bosses
-boston
 bosuns
 botany
 botchy
@@ -1548,7 +1521,6 @@ bovids
 bovine
 bowels
 bowers
-bowery
 bowfin
 bowing
 bowled
@@ -1576,7 +1548,6 @@ braces
 brachs
 bracts
 braggy
-brahma
 braids
 brails
 brains
@@ -1590,7 +1561,6 @@ brands
 brandy
 branks
 branny
-brants
 brashy
 brasil
 brassy
@@ -1612,7 +1582,6 @@ brazed
 brazen
 brazer
 brazes
-brazil
 breach
 breads
 bready
@@ -1627,7 +1596,6 @@ breeks
 breeze
 breezy
 bregma
-brents
 breves
 brevet
 brewed
@@ -1658,11 +1626,9 @@ brings
 brinks
 briony
 brisks
-britts
 broach
 broads
 broche
-brocks
 brogan
 brogue
 broils
@@ -1799,7 +1765,6 @@ buries
 burins
 burked
 burker
-burkes
 burlap
 burled
 burler
@@ -1819,7 +1784,6 @@ bursar
 bursas
 burses
 bursts
-burton
 busbar
 busboy
 bushed
@@ -1913,7 +1877,6 @@ cadres
 caecal
 caecum
 caeoma
-caesar
 caftan
 cagers
 cagier
@@ -1937,7 +1900,6 @@ calces
 calcic
 calesa
 calico
-califs
 caliph
 calked
 calker
@@ -1971,7 +1933,6 @@ camise
 camlet
 camped
 camper
-campos
 campus
 canals
 canape
@@ -2023,7 +1984,6 @@ capita
 caplet
 caplin
 capons
-capote
 capped
 capper
 capric
@@ -2053,16 +2013,11 @@ carhop
 caribe
 caried
 caries
-carina
 caring
 carked
-carles
-carlin
 carman
-carmen
 carnal
 carnet
-carney
 carnie
 carobs
 caroch
@@ -2081,7 +2036,6 @@ carrot
 carses
 carted
 cartel
-carter
 cartes
 carton
 cartop
@@ -2155,7 +2109,6 @@ caving
 cavity
 cavort
 cawing
-cayman
 cayuse
 ceased
 ceases
@@ -2246,7 +2199,6 @@ champy
 chance
 chancy
 change
-changs
 chants
 chanty
 chapel
@@ -2312,7 +2264,6 @@ chichi
 chicks
 chicle
 chicly
-chicos
 chided
 chider
 chides
@@ -2370,7 +2321,6 @@ chomps
 chooks
 choose
 choosy
-chopin
 choppy
 choral
 chords
@@ -2417,7 +2367,6 @@ cicada
 cicala
 cicale
 cicely
-cicero
 ciders
 cigars
 cilice
@@ -2431,7 +2380,6 @@ circle
 circus
 cirque
 cirrus
-ciscos
 cistus
 citers
 cither
@@ -2503,7 +2451,6 @@ climbs
 climes
 clinal
 clinch
-clines
 clings
 clingy
 clinic
@@ -2585,7 +2532,6 @@ coccic
 coccid
 coccus
 coccyx
-cochin
 cocked
 cocker
 cockle
@@ -2645,7 +2591,6 @@ colead
 coleus
 colics
 colies
-colins
 collar
 collet
 collie
@@ -2692,7 +2637,6 @@ compel
 comply
 compos
 compts
-comtes
 concha
 conchs
 conchy
@@ -2709,7 +2653,6 @@ congee
 conger
 conges
 congii
-congos
 congou
 conics
 conies
@@ -2720,7 +2663,6 @@ conium
 conked
 conker
 conned
-conner
 conoid
 consol
 consul
@@ -3162,7 +3104,6 @@ cymous
 cynics
 cypher
 cypres
-cyprus
 cystic
 cytons
 dabbed
@@ -3199,7 +3140,6 @@ dalasi
 daledh
 daleth
 dalles
-dalton
 damage
 damans
 damars
@@ -3227,7 +3167,6 @@ danios
 danish
 danker
 dankly
-daphne
 dapped
 dapper
 dapple
@@ -3266,7 +3205,6 @@ daunts
 dauted
 dautie
 davens
-davies
 davits
 dawdle
 dawing
@@ -3325,7 +3263,6 @@ decide
 decile
 decked
 deckel
-decker
 deckle
 declaw
 decoct
@@ -3488,12 +3425,10 @@ devils
 devise
 devoid
 devoir
-devons
 devote
 devour
 devout
 dewans
-dewars
 dewier
 dewily
 dewing
@@ -3501,7 +3436,6 @@ dewlap
 dewool
 deworm
 dexies
-dexter
 dextro
 dezinc
 dharma
@@ -3534,7 +3468,6 @@ dicier
 dicing
 dicker
 dickey
-dickie
 dicots
 dictum
 didact
@@ -3707,7 +3640,6 @@ donees
 dongas
 donjon
 donkey
-donnas
 donned
 donnee
 donors
@@ -3981,7 +3913,6 @@ easier
 easies
 easily
 easing
-easter
 eaters
 eatery
 eating
@@ -4121,7 +4052,6 @@ emetin
 emeute
 emigre
 emmers
-emmets
 emodin
 emoted
 emoter
@@ -4257,12 +4187,10 @@ erects
 erenow
 ergate
 ergots
-ericas
 eringo
 ermine
 eroded
 erodes
-eroses
 erotic
 errand
 errant
@@ -4337,7 +4265,6 @@ evened
 evener
 evenly
 events
-everts
 evicts
 eviler
 evilly
@@ -4437,7 +4364,6 @@ fadges
 fading
 faenas
 faerie
-fagins
 failed
 faille
 fainer
@@ -4589,7 +4515,6 @@ ferias
 ferine
 ferity
 ferlie
-fermis
 ferrel
 ferret
 ferric
@@ -4934,7 +4859,6 @@ forums
 forwhy
 fossae
 fossas
-fosses
 fossil
 foster
 fought
@@ -4948,7 +4872,6 @@ foveae
 foveal
 foveas
 fowled
-fowler
 foxier
 foxily
 foxing
@@ -5107,7 +5030,6 @@ gabbed
 gabber
 gabble
 gabbro
-gabies
 gabion
 gabled
 gables
@@ -5150,7 +5072,6 @@ galiot
 galled
 gallet
 galley
-gallic
 gallon
 gallop
 gallus
@@ -5163,7 +5084,6 @@ galyak
 gamays
 gambas
 gambes
-gambia
 gambir
 gambit
 gamble
@@ -5214,8 +5134,6 @@ garred
 garret
 garron
 garter
-garths
-garvey
 gasbag
 gascon
 gashed
@@ -5287,13 +5205,10 @@ gemote
 gemots
 gender
 genera
-genets
-geneva
 genial
 genies
 genips
 genius
-genoas
 genome
 genoms
 genres
@@ -5339,7 +5254,6 @@ gibbon
 gibers
 gibing
 giblet
-gibson
 giddap
 gieing
 gifted
@@ -5438,13 +5352,11 @@ glomus
 glooms
 gloomy
 gloppy
-gloria
 glossa
 glossy
 glosts
 glouts
 gloved
-glover
 gloves
 glowed
 glower
@@ -5489,7 +5401,6 @@ gobans
 gobbed
 gobbet
 gobble
-gobies
 goblet
 goblin
 goboes
@@ -5632,7 +5543,6 @@ grides
 griefs
 grieve
 griffe
-griffs
 grifts
 grigri
 grille
@@ -5641,7 +5551,6 @@ grilse
 grimed
 grimes
 grimly
-grinch
 grinds
 gringo
 griots
@@ -5856,15 +5765,12 @@ handle
 hangar
 hanged
 hanger
-hangul
 hangup
 haniwa
 hanked
 hanker
 hankie
 hansas
-hansel
-hanses
 hansom
 hanted
 hantle
@@ -5888,7 +5794,6 @@ harmed
 harmer
 harmin
 harped
-harper
 harpin
 harrow
 hartal
@@ -5988,10 +5893,8 @@ heishi
 heists
 hejira
 heliac
-helios
 helium
 helled
-heller
 hellos
 helmed
 helmet
@@ -6008,7 +5911,6 @@ hempen
 hempie
 henbit
 hennas
-henrys
 hented
 hepcat
 heptad
@@ -6115,7 +6017,6 @@ hodads
 hodden
 hoddin
 hoeing
-hogans
 hogged
 hogger
 hogget
@@ -6131,7 +6032,6 @@ hokily
 hoking
 hokums
 holard
-holden
 holder
 holdup
 holier
@@ -6160,7 +6060,6 @@ hominy
 hommos
 honans
 honcho
-hondas
 hondle
 honers
 honest
@@ -6184,7 +6083,6 @@ hookey
 hookup
 hoolie
 hooped
-hooper
 hoopla
 hoopoe
 hoopoo
@@ -6245,7 +6143,6 @@ howled
 howler
 howlet
 hoyden
-hoyles
 hubbly
 hubbub
 hubcap
@@ -6276,7 +6173,6 @@ hummus
 humors
 humped
 humphs
-humvee
 hunger
 hungry
 hunker
@@ -6285,10 +6181,8 @@ hunter
 hurdle
 hurled
 hurler
-hurley
 hurrah
 hurray
-hursts
 hurter
 hurtle
 hushed
@@ -6363,7 +6257,6 @@ ignore
 iguana
 ihrams
 ilexes
-iliads
 illest
 illite
 illume
@@ -6557,7 +6450,6 @@ iodism
 iodize
 iodous
 iolite
-ionics
 ionium
 ionize
 ionone
@@ -6622,7 +6514,6 @@ jadish
 jaeger
 jagers
 jagged
-jagger
 jagras
 jaguar
 jailed
@@ -6681,10 +6572,8 @@ jerkin
 jerrid
 jersey
 jessed
-jesses
 jested
 jester
-jesuit
 jetons
 jetsam
 jetsom
@@ -6732,7 +6621,6 @@ jocund
 jogged
 jogger
 joggle
-johnny
 joined
 joiner
 joints
@@ -6745,13 +6633,10 @@ joking
 jolted
 jolter
 jorams
-jordan
 jorums
-joseph
 joshed
 josher
 joshes
-josses
 jostle
 jotted
 jotter
@@ -6857,7 +6742,6 @@ karmas
 karmic
 karoos
 kaross
-karroo
 karsts
 kasbah
 kashas
@@ -7058,7 +6942,6 @@ kraken
 krater
 kreeps
 krills
-krises
 kronen
 kroner
 kronor
@@ -7225,7 +7108,6 @@ lather
 lathes
 lathis
 latigo
-latino
 latish
 latkes
 latria
@@ -7235,12 +7117,10 @@ lattes
 lattin
 lauans
 lauded
-lauder
 laughs
 launce
 launch
 laurae
-lauras
 laurel
 lavabo
 lavage
@@ -7312,7 +7192,6 @@ legals
 legate
 legato
 legend
-legers
 legged
 leggin
 legion
@@ -7334,11 +7213,9 @@ length
 lenity
 lensed
 lenses
-lenten
 lentic
 lentil
 lentos
-leones
 lepers
 lepton
 lesion
@@ -7348,14 +7225,12 @@ lesser
 lesson
 lessor
 lethal
-lethes
 letted
 letter
 letups
 leucin
 leudes
 leukon
-levant
 leveed
 levees
 levels
@@ -7373,7 +7248,6 @@ liable
 liaise
 lianas
 lianes
-liangs
 liards
 libber
 libels
@@ -7381,7 +7255,6 @@ libers
 libido
 liblab
 librae
-libras
 lichee
 lichen
 liches
@@ -7492,7 +7365,6 @@ listed
 listee
 listel
 listen
-lister
 litany
 litchi
 liters
@@ -7550,7 +7422,6 @@ lodger
 lodges
 lofted
 lofter
-logans
 logged
 logger
 loggia
@@ -7602,7 +7473,6 @@ lorded
 lordly
 loreal
 lorica
-lories
 losels
 losers
 losing
@@ -7610,14 +7480,12 @@ losses
 lotahs
 lotion
 lotted
-lottes
 lottos
 louche
 louden
 louder
 loudly
 loughs
-louies
 lounge
 loungy
 louped
@@ -7636,7 +7504,6 @@ lovers
 loving
 lowboy
 lowers
-lowery
 lowest
 lowing
 lowish
@@ -7651,7 +7518,6 @@ lucres
 luetic
 luffas
 luffed
-lugers
 lugged
 lugger
 luggie
@@ -7731,7 +7597,6 @@ macing
 mackle
 macled
 macles
-macons
 macron
 macros
 macula
@@ -7804,7 +7669,6 @@ maltol
 mambas
 mambos
 mameys
-mamies
 mamluk
 mammae
 mammal
@@ -7859,9 +7723,7 @@ maraca
 maraud
 marble
 marbly
-marcel
 margay
-marges
 margin
 marina
 marine
@@ -7881,7 +7743,6 @@ marred
 marrer
 marron
 marrow
-marses
 marshy
 marted
 marten
@@ -7983,7 +7844,6 @@ medias
 medick
 medico
 medics
-medina
 medium
 medius
 medlar
@@ -8009,7 +7869,6 @@ meloid
 melons
 melted
 melter
-melton
 member
 memoir
 memory
@@ -8023,7 +7882,6 @@ menial
 meninx
 mensae
 mensal
-mensas
 mensch
 mensed
 menses
@@ -8041,8 +7899,6 @@ merger
 merges
 merino
 merits
-merles
-merlin
 merlon
 merlot
 merman
@@ -8088,7 +7944,6 @@ miauls
 micell
 miched
 miches
-mickey
 mickle
 micron
 micros
@@ -8259,8 +8114,6 @@ molder
 molies
 moline
 mollah
-mollie
-moloch
 molted
 molten
 molter
@@ -8285,7 +8138,6 @@ monism
 monist
 monkey
 monody
-montes
 months
 mooing
 moolah
@@ -8312,7 +8164,6 @@ morays
 morbid
 moreen
 morels
-morgan
 morgen
 morgue
 morion
@@ -8320,7 +8171,6 @@ morons
 morose
 morpho
 morphs
-morris
 morros
 morrow
 morsel
@@ -8345,7 +8195,6 @@ motive
 motley
 motmot
 motors
-mottes
 mottle
 mottos
 moujik
@@ -8408,8 +8257,6 @@ mulish
 mullah
 mullas
 mulled
-mullen
-muller
 mullet
 mulley
 mumble
@@ -8430,7 +8277,6 @@ muring
 murker
 murkly
 murmur
-murphy
 murras
 murres
 murrey
@@ -8530,7 +8376,6 @@ naming
 nandin
 nanism
 nankin
-nannie
 napalm
 napery
 napkin
@@ -8582,11 +8427,9 @@ needle
 negate
 neighs
 nekton
-nellie
 nelson
 neoned
 nephew
-nereid
 nereis
 neroli
 nerols
@@ -8596,7 +8439,6 @@ nesses
 nested
 nester
 nestle
-nestor
 nether
 netops
 netted
@@ -8614,7 +8456,6 @@ newest
 newies
 newish
 newsie
-newton
 niacin
 nibbed
 nibble
@@ -8635,7 +8476,6 @@ niding
 nieces
 nielli
 niello
-nieves
 niffer
 niggle
 nighed
@@ -8714,7 +8554,6 @@ noosed
 nooser
 nooses
 nopals
-nordic
 norias
 norite
 normal
@@ -8750,7 +8589,6 @@ nuance
 nubbin
 nubble
 nubbly
-nubias
 nubile
 nuchae
 nuchal
@@ -9169,7 +9007,6 @@ pallid
 pallor
 palmar
 palmed
-palmer
 palpal
 palpus
 palter
@@ -9233,7 +9070,6 @@ parish
 parity
 parkas
 parked
-parker
 parlay
 parled
 parles
@@ -9260,7 +9096,6 @@ parura
 parure
 parvis
 parvos
-pascal
 paseos
 pashas
 pashed
@@ -9319,7 +9154,6 @@ pavise
 pawers
 pawing
 pawned
-pawnee
 pawner
 pawnor
 pawpaw
@@ -9362,7 +9196,6 @@ pedant
 pedate
 peddle
 pedler
-pedros
 peeing
 peeked
 peeled
@@ -9454,7 +9287,6 @@ pestle
 pestos
 petals
 petard
-peters
 petite
 petnap
 petrel
@@ -9486,7 +9318,6 @@ phlegm
 phloem
 phobia
 phobic
-phoebe
 phonal
 phoned
 phones
@@ -10083,7 +9914,6 @@ pupate
 pupils
 pupped
 puppet
-purana
 purdah
 purdas
 pureed
@@ -10161,7 +9991,6 @@ quaigh
 quails
 quaint
 quaked
-quaker
 quakes
 qualia
 qualms
@@ -10228,7 +10057,6 @@ quotha
 qurush
 qwerty
 rabato
-rabats
 rabbet
 rabbin
 rabbis
@@ -10294,7 +10122,6 @@ rakers
 raking
 rakish
 rallye
-ralphs
 ramate
 ramble
 ramees
@@ -10581,7 +10408,6 @@ reggae
 regild
 regilt
 regime
-regina
 region
 regius
 regive
@@ -10881,7 +10707,6 @@ richly
 ricing
 ricins
 ricked
-rickey
 ricrac
 rictal
 rictus
@@ -10954,7 +10779,6 @@ risque
 ritard
 ritter
 ritual
-ritzes
 rivage
 rivals
 rivers
@@ -10972,10 +10796,8 @@ robalo
 roband
 robbed
 robber
-robbin
 robing
 robins
-robles
 robots
 robust
 rochet
@@ -10996,8 +10818,6 @@ rolfed
 rolfer
 rolled
 roller
-romano
-romans
 romeos
 romped
 romper
@@ -11027,7 +10847,6 @@ roping
 roques
 roquet
 rosary
-roscoe
 rosery
 rosets
 rosier
@@ -11154,14 +10973,11 @@ ryokan
 sabbat
 sabbed
 sabers
-sabine
-sabins
 sabirs
 sables
 sabots
 sabras
 sabred
-sabres
 sacbut
 sachem
 sachet
@@ -11237,7 +11053,6 @@ salves
 salvia
 salvor
 salvos
-samara
 sambar
 sambas
 sambur
@@ -11260,7 +11075,6 @@ sanely
 sanest
 sangar
 sangas
-sanger
 sanghs
 sanies
 saning
@@ -11272,7 +11086,6 @@ sansar
 sansei
 santir
 santol
-santos
 santur
 sapors
 sapota
@@ -11337,8 +11150,6 @@ sawing
 sawlog
 sawney
 sawyer
-saxony
-sayers
 sayest
 sayids
 saying
@@ -11419,7 +11230,6 @@ scoria
 scorns
 scotch
 scoter
-scotia
 scours
 scouse
 scouth
@@ -11558,7 +11368,6 @@ sendal
 sended
 sender
 sendup
-seneca
 senega
 senhor
 senile
@@ -11577,7 +11386,6 @@ sensum
 sentry
 sepals
 sepias
-sepoys
 sepses
 sepsis
 septal
@@ -11615,7 +11423,6 @@ servos
 sesame
 sestet
 setoff
-setons
 setose
 setous
 setout
@@ -11683,7 +11490,6 @@ shards
 shared
 sharer
 shares
-sharif
 sharks
 sharns
 sharny
@@ -11711,20 +11517,16 @@ sheets
 sheeve
 sheikh
 sheiks
-sheila
 shekel
 shells
-shelly
 shelta
 shelty
 shelve
 shelvy
 shends
-sheols
 sheqel
 sherds
 sherif
-sherpa
 sherry
 sheuch
 sheugh
@@ -11754,7 +11556,6 @@ shirts
 shirty
 shists
 shivah
-shivas
 shiver
 shives
 shlepp
@@ -11880,7 +11681,6 @@ siloed
 silted
 silvae
 silvan
-silvas
 silver
 silvex
 simars
@@ -12003,7 +11803,6 @@ slants
 slanty
 slatch
 slated
-slater
 slates
 slatey
 slaved
@@ -12208,7 +12007,6 @@ socmen
 sodded
 sodden
 sodium
-sodoms
 sodomy
 soever
 sofars
@@ -12239,7 +12037,6 @@ solids
 soling
 solion
 soloed
-solons
 solums
 solute
 solved
@@ -12351,7 +12148,6 @@ speedo
 speeds
 speedy
 speels
-speers
 speils
 speirs
 speise
@@ -12359,7 +12155,6 @@ speiss
 spells
 spelts
 speltz
-spence
 spends
 spense
 sperms
@@ -12370,7 +12165,6 @@ sphere
 sphery
 sphinx
 spicae
-spicas
 spiced
 spicer
 spices
@@ -12577,7 +12371,6 @@ stelai
 stelar
 steles
 stelic
-stella
 stemma
 stemmy
 stench
@@ -12769,7 +12562,6 @@ succor
 sucked
 sucker
 suckle
-sucres
 sudary
 sudden
 sudors
@@ -12789,7 +12581,6 @@ suiter
 suites
 suitor
 sukkah
-sukkot
 sulcal
 sulcus
 suldan
@@ -13014,7 +12805,6 @@ tamely
 tamers
 tamest
 taming
-tammie
 tampan
 tamped
 tamper
@@ -13065,7 +12855,6 @@ tartar
 tarted
 tarter
 tartly
-tarzan
 tasked
 tassel
 tasses
@@ -13075,7 +12864,6 @@ tasted
 taster
 tastes
 tatami
-tatars
 taters
 tatted
 tatter
@@ -13094,7 +12882,6 @@ tavern
 tawdry
 tawers
 tawing
-tawney
 tawpie
 tawsed
 tawses
@@ -13208,12 +12995,10 @@ termly
 termor
 ternes
 terrae
-terras
 terret
 territ
 terror
 terser
-teslas
 testae
 tested
 testee
@@ -13285,7 +13070,6 @@ thoric
 thorns
 thorny
 thoron
-thorpe
 thorps
 thoued
 though
@@ -13456,7 +13240,6 @@ tokers
 toking
 tolane
 tolans
-toledo
 toling
 tolled
 toller
@@ -13479,7 +13262,6 @@ tomtit
 tondos
 toneme
 toners
-tongas
 tonged
 tonger
 tongue
@@ -13511,10 +13293,8 @@ topper
 topple
 toques
 toquet
-torahs
 torchy
 torero
-tories
 toroid
 torose
 toroth
@@ -13653,7 +13433,6 @@ tripos
 trippy
 triste
 triter
-triton
 triune
 trivet
 trivia
@@ -14142,7 +13921,6 @@ upwell
 upwind
 uracil
 uraeus
-urania
 uranic
 uranyl
 urares
@@ -14332,7 +14110,6 @@ vesper
 vespid
 vessel
 vestal
-vestas
 vested
 vestee
 vestry
@@ -14552,7 +14329,6 @@ warden
 warder
 warier
 warily
-waring
 warked
 warmed
 warmer
@@ -14560,12 +14336,10 @@ warmly
 warmth
 warmup
 warned
-warner
 warped
 warper
 warred
 warren
-warsaw
 warsle
 warted
 wasabi
@@ -14615,7 +14389,6 @@ weaved
 weaver
 weaves
 webbed
-webers
 webfed
 wechts
 wedded
@@ -14915,7 +14688,6 @@ wyting
 wyvern
 xebecs
 xenial
-xenias
 xenons
 xylans
 xylems
@@ -15034,7 +14806,6 @@ zaffir
 zaftig
 zagged
 zaikai
-zaires
 zamias
 zanana
 zander

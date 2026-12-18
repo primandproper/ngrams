@@ -68,7 +68,7 @@ func TestFold(T *testing.T) {
 func TestLexicon_Lookup(T *testing.T) {
 	T.Parallel()
 
-	lex := New(map[string]string{"cat": "cat", "cats": "cats", "dog": "dog"}, nil, nil, nil, nil)
+	lex := New(map[string]string{"cat": "cat", "cats": "cats", "dog": "dog"}, nil, nil, nil, nil, nil)
 
 	T.Run("finds a word that is also a prefix", func(t *testing.T) {
 		t.Parallel()
@@ -181,6 +181,34 @@ func TestLoad(T *testing.T) {
 
 		must.Eq(t, []string{"bake", "bed", "bos", "boss", "cat", "free"}, lex.Answers())
 		must.SliceLen(t, 9, lex.Targets())
+	})
+
+	T.Run("drops english -es, -ies, -ied, and doubled -ed inflections from answers", func(t *testing.T) {
+		t.Parallel()
+
+		dir := t.TempDir()
+		words := "buzz\nbuzzes\ncopied\ncopy\ncopies\nglass\nglasses\nhero\nheroes\nseries\nspeed\ntax\ntaxes\ntip\ntipped\nwash\nwashes\n"
+		writeFiles(t, dir, map[string]string{
+			"raw/en/enable1.txt": words,
+			"raw/en/en_full.txt": strings.ReplaceAll(words, "\n", " 100\n"),
+			"blocklists/en.txt":  "",
+			"exclusions/en.txt":  "",
+			"removals/en.txt":    "",
+
+			"blocklists/en-profanity.txt": "",
+		})
+
+		lex, err := Load("en", &Config{
+			DataDir:      filepath.Join(dir, "raw"),
+			BlocklistDir: filepath.Join(dir, "blocklists"),
+			ExclusionDir: filepath.Join(dir, "exclusions"),
+			RemovalDir:   filepath.Join(dir, "removals"),
+			MinCount:     20,
+		})
+		must.NoError(t, err)
+
+		must.Eq(t, []string{"buzz", "copy", "glass", "hero", "series", "speed", "tax", "tip", "wash"}, lex.Answers())
+		must.SliceLen(t, 17, lex.Targets())
 	})
 
 	T.Run("loads spanish, dropping voseo and vosotros", func(t *testing.T) {

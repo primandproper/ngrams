@@ -35,11 +35,11 @@ esac
 tool() { (cd "${ANDROID_DIR}" && mise exec -- "$@"); }
 adb_play() { tool adb -s "${SERIAL}" "$@"; }
 
-if ! tool sdkmanager --list_installed 2>/dev/null | grep -q "${IMAGE}"; then
+if ! grep -q "${IMAGE}" < <(tool sdkmanager --list_installed 2>/dev/null); then
   echo "installing ${IMAGE}"
   yes | tool sdkmanager --install "emulator" "${IMAGE}" >/dev/null
 fi
-if ! tool avdmanager list avd -c 2>/dev/null | grep -qx "${AVD}"; then
+if ! grep -qx "${AVD}" < <(tool avdmanager list avd -c 2>/dev/null); then
   echo "creating ${AVD}"
   echo no | tool avdmanager create avd -n "${AVD}" -k "${IMAGE}" -d "${DEVICE}" >/dev/null
 fi

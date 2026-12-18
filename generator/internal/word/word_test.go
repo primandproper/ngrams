@@ -17,7 +17,7 @@ func testLexicon() *lexicon.Lexicon {
 	}
 	freq := map[string]int{"lamp": 300, "tree": 200, "fern": 100, "piñon": 50}
 	blocked := map[string]bool{"shit": true, "grue": true}
-	return lexicon.New(display, freq, blocked, map[string]bool{"shit": true}, []string{"fern", "lamp", "piñon", "tree"})
+	return lexicon.New(display, freq, blocked, map[string]bool{"shit": true}, nil, []string{"fern", "lamp", "piñon", "tree"})
 }
 
 func TestNewGenerator(T *testing.T) {

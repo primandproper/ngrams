@@ -274,7 +274,7 @@ func pangramPuzzle(lang Language, n int, board *pangram.Board) Puzzle {
 	}
 	for i := range board.Words {
 		found := &board.Words[i]
-		if found.Pangram && found.Common {
+		if found.Pangram && found.Common && !lang.Lexicon.Excluded(found.Word) {
 			p.Pangrams = append(p.Pangrams, found.Word)
 		}
 		w := Word{Word: found.Word, Points: found.Points}

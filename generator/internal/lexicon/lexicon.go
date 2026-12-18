@@ -23,15 +23,15 @@ const targetRank = 50000
 type (
 	// Lexicon is one language's word data, all keyed by folded spelling.
 	Lexicon struct {
-		_       struct{}          `json:"-"`
-		display map[string]string // folded → spelling shown to the player
-		freq    map[string]int    // folded → subtitle count; absent means obscure
-		blocked  map[string]bool  // valid, but never a target, and boards avoid them
-		profane  map[string]bool  // blocked words a player can turn on: swearing, not slurs
-		excluded map[string]bool  // valid, but a puzzle never asks for them
-		words   []string          // sorted, every valid word
-		targets []string          // sorted, words fair to use as targets
-		answers []string          // sorted, targets in base form, fair to use as word answers
+		_        struct{}          `json:"-"`
+		display  map[string]string // folded → spelling shown to the player
+		freq     map[string]int    // folded → subtitle count; absent means obscure
+		blocked  map[string]bool   // valid, but never a target, and boards avoid them
+		profane  map[string]bool   // blocked words a player can turn on: swearing, not slurs
+		excluded map[string]bool   // valid, but a puzzle never asks for them
+		words    []string          // sorted, every valid word
+		targets  []string          // sorted, words fair to use as targets
+		answers  []string          // sorted, targets in base form, fair to use as word answers
 	}
 
 	// Config says where a language's data lives and how to judge commonness.

@@ -1850,9 +1850,10 @@ zoogloea
 zoogloeae
 zoogloeas
 
-# Names. ENABLE carries rare words spelled like a name, a place, a people, a language, a
-# faith or a brand (benjamin, hong, english, tesla), and the subtitle counts make them
-# common. A player reads them as names, so they aren't words here.
+# Names. ENABLE carries rare words spelled like a name, a place, a people, a faith or a
+# brand (benjamin, hong, swiss, tesla), and the subtitle counts make them common. A player
+# reads them as names, so they aren't words here. Language names (english, greek) are
+# words, and are in data/exclusions/en.txt instead.
 #
 # Seeded from the LibreOffice en_US Hunspell dictionary (LibreOffice/dictionaries at
 # 67032ee): ENABLE words its affix rules only ever spell capitalized, with their plurals.
@@ -1916,7 +1917,6 @@ apollos
 apres
 aquarian
 aquarians
-arabic
 arcadia
 arcadian
 arcadians
@@ -2213,8 +2213,6 @@ einsteins
 elysian
 emmet
 emmets
-english
-englishes
 erica
 ericas
 eros
@@ -2240,8 +2238,6 @@ firestone
 firestones
 fitch
 fitches
-flemish
-flemishes
 fletcher
 fletchers
 florence
@@ -2252,7 +2248,6 @@ fosse
 fosses
 fowler
 fowlers
-franglais
 frankfurt
 frankfurts
 franklin
@@ -2303,9 +2298,6 @@ genoa
 genoas
 georgette
 georgettes
-german
-germanic
-germans
 gibson
 gibsons
 gilbert
@@ -2328,7 +2320,6 @@ golcondas
 golgotha
 golgothas
 goodman
-greek
 grenadines
 griff
 griffs

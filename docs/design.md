@@ -400,13 +400,14 @@ per-language config.
   VarCon's British-only spellings and pruned by hand; the file's header has the rule.
   British spellings Americans also write (THEATRE, GREY) are exclusions instead.
 - The English removals also hold names (2026-12-18). ENABLE carries rare words spelled
-  like names, places, peoples, languages, faiths and brands, and the subtitle counts make
-  them common: BENJAMIN and HONG were found words in `tiles`, and DOGE, which reads as
-  the meme, was another. A player reads them as names, so they aren't words. The list is
+  like names, places, peoples, faiths and brands, and the subtitle counts make them
+  common: BENJAMIN and HONG were found words in `tiles`, and DOGE, which reads as the
+  meme, was another. A player reads them as names, so they aren't words. The list is
   seeded from the en_US Hunspell dictionary's capitalized-only words and pruned by hand of
   ones players write lowercase (MERLOT, SIAMESE, VENETIAN); the file's header has the rule.
-  That takes ENGLISH, GREEK and SWISS too. The names that were exclusions moved here, so a
-  name is either a word or it isn't.
+  That takes SWISS too. The names that were exclusions moved here, so a name is either a
+  word or it isn't. Language names (ENGLISH, GREEK, FRENCH) are the exception: they're
+  words, but exclusions, so a puzzle never asks for one.
 - Exclusions: one list per language, in `data/exclusions/`, of real words that are never
   answers or targets but stay valid guesses and found words. Subtitle counts are lowercased,
   so a name or foreign word ranks as common whenever the dictionary carries a rare word

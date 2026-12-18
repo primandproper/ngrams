@@ -11,6 +11,7 @@
 agha
 alfa
 amir
+arabic
 auld
 babu
 baht
@@ -31,9 +32,18 @@ deva
 dirk
 duce
 dutch
+english
+englishes
+flemish
+flemishes
+franglais
 french
 fuhrer
+german
+germanic
+germans
 graham
+greek
 hallo
 hank
 hanks

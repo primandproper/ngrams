@@ -80,11 +80,12 @@ func loadSpanish(dir string, minCount int, never, profane, excluded, removed map
 		return nil, err
 	}
 
-	// Blocklist entries are stems, so every form expanded from one is blocked too. A form
-	// two stems share stays blocked for everyone if either stem is.
+	// Blocklist and exclusion entries are stems, so every form expanded from one is blocked
+	// or excluded too. A form two stems share stays blocked for everyone if either stem is.
 	display := map[string]string{}
 	allNever := maps.Clone(never)
 	allProfane := maps.Clone(profane)
+	allExcluded := maps.Clone(excluded)
 	stems := map[string]struct{}{}
 	flagged := map[string]string{}
 	for i := range entries {
@@ -100,6 +101,7 @@ func loadSpanish(dir string, minCount int, never, profane, excluded, removed map
 		}
 		stemNever := ok && never[stem]
 		stemProfane := ok && profane[stem]
+		stemExcluded := ok && excluded[stem]
 		affixes.Expand(entries[i].Stem, entries[i].Flags, func(form string) {
 			word, valid := spanishWord(form)
 			if !valid || removed[word] {
@@ -113,6 +115,9 @@ func loadSpanish(dir string, minCount int, never, profane, excluded, removed map
 			}
 			if stemProfane {
 				allProfane[word] = true
+			}
+			if stemExcluded {
+				allExcluded[word] = true
 			}
 		})
 	}
@@ -135,7 +140,7 @@ func loadSpanish(dir string, minCount int, never, profane, excluded, removed map
 		}
 	}
 
-	lex := New(display, freq, allBlocked, allProfane, targets)
+	lex := New(display, freq, allBlocked, allProfane, allExcluded, targets)
 	lex.answers = slices.DeleteFunc(slices.Clone(lex.targets), func(stem string) bool {
 		_, ok := flagged[stem]
 		return !ok

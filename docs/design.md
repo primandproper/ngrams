@@ -119,7 +119,9 @@ games; the risk was accepted for an in-app label, since only the app's name is s
 - Every dictionary word counts, Spanish verb forms included. The target score is 70% of the
   points in the common words alone, so obscure words help but are never needed.
 - A board's star takes every common pangram and the target score, as a `tiles` star takes
-  every target. Obscure pangrams score but aren't required.
+  every target. Obscure pangrams score but aren't required, and neither are excluded ones,
+  which a puzzle never asks for: DEPENDANT and PETROL were common pangrams a star needed
+  until 2026-12-18. The app shows both as bonus pangrams.
 - The app calls an obscure pangram a bonus pangram: its own banner ("Bonus pangram!"), bold
   italic in the found list, and a separate count in the header ("1 of 4 pangrams · 1 bonus").
   Shown as a plain pangram, finding one looked like it went uncounted (2026-10-26).

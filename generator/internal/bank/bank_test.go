@@ -22,13 +22,22 @@ import (
 // "zebra" and "cañon", whose display spelling differs. Blocked words named in profane can
 // be turned on.
 func testLanguage(profane ...string) Language {
-	targets := []string{"abcd", "efgh", "ijkl", "mnop", "qrst", "uvwx", "bdac", "egfh", "cañon", "zebra"}
+	return testLanguageExcluding(nil, profane...)
+}
+
+// testLanguageExcluding is testLanguage with the words in excluded kept out of its targets.
+func testLanguageExcluding(excluded map[string]bool, profane ...string) Language {
+	words := []string{"abcd", "efgh", "ijkl", "mnop", "qrst", "uvwx", "bdac", "egfh", "cañon", "zebra"}
 	display := map[string]string{"ab": "ab", "cdab": "cdab"}
 	freq := map[string]int{"ab": 50}
 	blocked := map[string]bool{"cdab": true}
-	for _, target := range targets {
-		display[target] = target
-		freq[target] = 100
+	var targets []string
+	for _, word := range words {
+		display[word] = word
+		freq[word] = 100
+		if !excluded[word] {
+			targets = append(targets, word)
+		}
 	}
 	display["cañon"] = "cañón"
 
@@ -37,7 +46,7 @@ func testLanguage(profane ...string) Language {
 		unlockable[word] = true
 	}
 
-	return Language{Code: "en", Lexicon: lexicon.New(display, freq, blocked, unlockable, targets)}
+	return Language{Code: "en", Lexicon: lexicon.New(display, freq, blocked, unlockable, excluded, targets)}
 }
 
 func testBuildConfig() *BuildConfig {
@@ -265,6 +274,20 @@ func TestBuild_pangrams(T *testing.T) {
 			must.StrContains(t, w.Word, p.Center)
 		}
 		must.Eq(t, 2*(1+pangram.PangramBonus)*70/100, p.TargetScore)
+	})
+
+	T.Run("never needs an excluded pangram for a star", func(t *testing.T) {
+		t.Parallel()
+
+		cfg := pangramConfig()
+		cfg.Languages = []Language{testLanguageExcluding(map[string]bool{"egfh": true})}
+		b, err := Build(cfg)
+		must.NoError(t, err)
+
+		p := b.Days[0].Puzzles[2]
+		must.Eq(t, []string{"e", "f", "g", "h"}, p.Letters)
+		must.Eq(t, []string{"efgh"}, p.Pangrams)
+		must.SliceContainsFunc(t, p.Words, "egfh", func(w Word, word string) bool { return w.Word == word })
 	})
 
 	T.Run("leaves the tiles boards as they were", func(t *testing.T) {

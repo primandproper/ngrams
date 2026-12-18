@@ -68,7 +68,7 @@ func TestFold(T *testing.T) {
 func TestLexicon_Lookup(T *testing.T) {
 	T.Parallel()
 
-	lex := New(map[string]string{"cat": "cat", "cats": "cats", "dog": "dog"}, nil, nil, nil, nil)
+	lex := New(map[string]string{"cat": "cat", "cats": "cats", "dog": "dog"}, nil, nil, nil, nil, nil)
 
 	T.Run("finds a word that is also a prefix", func(t *testing.T) {
 		t.Parallel()

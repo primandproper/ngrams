@@ -26,8 +26,9 @@ type (
 		_       struct{}          `json:"-"`
 		display map[string]string // folded → spelling shown to the player
 		freq    map[string]int    // folded → subtitle count; absent means obscure
-		blocked map[string]bool   // valid, but never a target, and boards avoid them
-		profane map[string]bool   // blocked words a player can turn on: swearing, not slurs
+		blocked  map[string]bool  // valid, but never a target, and boards avoid them
+		profane  map[string]bool  // blocked words a player can turn on: swearing, not slurs
+		excluded map[string]bool  // valid, but a puzzle never asks for them
 		words   []string          // sorted, every valid word
 		targets []string          // sorted, words fair to use as targets
 		answers []string          // sorted, targets in base form, fair to use as word answers
@@ -51,15 +52,17 @@ type (
 
 // New builds a lexicon from folded words. display maps every valid word to the spelling
 // shown to the player, freq holds the common words' counts, profane words must be blocked,
-// and targets must be valid words. Every target is also an answer.
-func New(display map[string]string, freq map[string]int, blocked, profane map[string]bool, targets []string) *Lexicon {
+// excluded words must not be targets, and targets must be valid words. Every target is also
+// an answer.
+func New(display map[string]string, freq map[string]int, blocked, profane, excluded map[string]bool, targets []string) *Lexicon {
 	l := &Lexicon{
-		display: display,
-		freq:    freq,
-		blocked: blocked,
-		profane: profane,
-		words:   slices.Sorted(maps.Keys(display)),
-		targets: slices.Clone(targets),
+		display:  display,
+		freq:     freq,
+		blocked:  blocked,
+		profane:  profane,
+		excluded: excluded,
+		words:    slices.Sorted(maps.Keys(display)),
+		targets:  slices.Clone(targets),
 	}
 	slices.Sort(l.targets)
 	l.answers = l.targets
@@ -117,6 +120,12 @@ func (l *Lexicon) Count(word string) (int, bool) {
 // Blocked reports whether a word is valid but offensive.
 func (l *Lexicon) Blocked(word string) bool {
 	return l.blocked[word]
+}
+
+// Excluded reports whether a word is valid but never asked for: not a target, an answer,
+// or a pangram a star needs.
+func (l *Lexicon) Excluded(word string) bool {
+	return l.excluded[word]
 }
 
 // Profane reports whether a blocked word is one a player can turn on.
@@ -230,7 +239,7 @@ func loadEnglish(dir string, minCount int, never, profane, excluded, removed map
 		}
 	}
 
-	lex := New(display, freq, blocked, unlockable, targets)
+	lex := New(display, freq, blocked, unlockable, excluded, targets)
 	lex.answers = slices.DeleteFunc(slices.Clone(lex.targets), func(word string) bool {
 		return englishInflection(word, display)
 	})

@@ -238,10 +238,12 @@ func loadEnglish(dir string, minCount int, never, profane, excluded, removed map
 }
 
 // englishInflection reports whether word looks like a plural or past tense of another
-// word: a stem plus "s", "ed", or "d", a stem ending in s, x, z, ch, or sh plus "es"
-// (taxes, washes), or a stem ending in "y" with "ies" in its place (copies). ENABLE
+// word: a stem plus "s", "ed", or "d", a stem ending in s, x, z, ch, sh, or o plus "es"
+// (taxes, heroes), a stem ending in "y" with "ies" or "ied" in its place (copies,
+// copied), or a stem with its last consonant doubled before "ed" (tipped). ENABLE
 // carries no lemmas, so this guesses, and it drops some base forms (need, from nee;
-// riches, from rich) along with the inflections. Words ending in "ss" are never plurals.
+// riches, from rich; rugged, from rug) along with the inflections. Words ending in "ss"
+// are never plurals.
 func englishInflection(word string, display map[string]string) bool {
 	isWord := func(stem string) bool {
 		_, ok := display[stem]
@@ -255,20 +257,28 @@ func englishInflection(word string, display map[string]string) bool {
 		if stem, ok := strings.CutSuffix(word, "ies"); ok && isWord(stem+"y") {
 			return true
 		}
-		if stem, ok := strings.CutSuffix(word, "es"); ok && hasSibilantEnding(stem) && isWord(stem) {
+		if stem, ok := strings.CutSuffix(word, "es"); ok && takesES(stem) && isWord(stem) {
 			return true
 		}
 		return isWord(strings.TrimSuffix(word, "s"))
 	case strings.HasSuffix(word, "ed"):
-		return isWord(strings.TrimSuffix(word, "ed")) || isWord(strings.TrimSuffix(word, "d"))
+		if stem, ok := strings.CutSuffix(word, "ied"); ok && isWord(stem+"y") {
+			return true
+		}
+		stem := strings.TrimSuffix(word, "ed")
+		if doubled := len(stem) >= 2 && stem[len(stem)-1] == stem[len(stem)-2]; doubled &&
+			!strings.ContainsRune("aeiou", rune(stem[len(stem)-1])) && isWord(stem[:len(stem)-1]) {
+			return true
+		}
+		return isWord(stem) || isWord(strings.TrimSuffix(word, "d"))
 	default:
 		return false
 	}
 }
 
-// hasSibilantEnding reports whether a stem takes "es" rather than "s" to form its plural.
-func hasSibilantEnding(stem string) bool {
-	for _, ending := range []string{"s", "x", "z", "ch", "sh"} {
+// takesES reports whether a stem takes "es" rather than "s" to form its plural.
+func takesES(stem string) bool {
+	for _, ending := range []string{"s", "x", "z", "ch", "sh", "o"} {
 		if strings.HasSuffix(stem, ending) {
 			return true
 		}

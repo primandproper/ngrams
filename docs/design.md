@@ -397,13 +397,21 @@ per-language config.
   common: HONOURING was a `tiles` target (2026-11-26). The English list is seeded from
   VarCon's British-only spellings and pruned by hand; the file's header has the rule.
   British spellings Americans also write (THEATRE, GREY) are exclusions instead.
+- The English removals also hold names (2026-12-18). ENABLE carries rare words spelled
+  like names, places, peoples, languages, faiths and brands, and the subtitle counts make
+  them common: BENJAMIN and HONG were found words in `tiles`, and DOGE, which reads as
+  the meme, was another. A player reads them as names, so they aren't words. The list is
+  seeded from the en_US Hunspell dictionary's capitalized-only words and pruned by hand of
+  ones players write lowercase (MERLOT, SIAMESE, VENETIAN); the file's header has the rule.
+  That takes ENGLISH, GREEK and SWISS too. The names that were exclusions moved here, so a
+  name is either a word or it isn't.
 - Exclusions: one list per language, in `data/exclusions/`, of real words that are never
   answers or targets but stay valid guesses and found words. Subtitle counts are lowercased,
   so a name or foreign word ranks as common whenever the dictionary carries a rare word
   spelled the same: HWAN, an old Korean coin, was a Password answer on the strength of
   Korean names, as were LIANG, COLIN and ORTEGA. The lists are curated by reading the answer
-  pools, since no count separates LIANG from JACK, CHINA or SWISS, which stay because players
-  know their everyday sense. Only the pools were read, so a board target outside them can
+  pools, since no count separates LIANG from JACK or CHINA, which stay because players
+  know their everyday sense. English names have since become removals. Only the pools were read, so a board target outside them can
   still be a name. English entries are exact forms and Spanish ones stems, as in the
   blocklists (2026-11-20).
 - The exclusions also hold words of hatred and atrocity (NAZI, LYNCH, GENOCIDE, VIOLACIÓN):

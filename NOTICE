@@ -15,7 +15,13 @@ As an adaptation of FrequencyWords, data/bank/ is distributed under CC BY-SA 4.0
 MPL 1.1 (https://www.mozilla.org/en-US/MPL/1.1/). The app credits all three under Settings,
 Acknowledgements.
 
-data/removals/en.txt, and the British spellings in data/exclusions/en.txt, are derived from
+The names in data/removals/en.txt are derived from the en_US Hunspell dictionary, made from
+SCOWL and distributed via https://github.com/LibreOffice/dictionaries. Copyright 2000-2018 by
+Kevin Atkinson and the further holders listed, with their permission notices, in its README:
+https://github.com/LibreOffice/dictionaries/blob/67032ee957631908098a72edf48dc81cac27e369/en/README_en_US.txt
+The list only takes words out of the bank, so nothing of it ships in the app.
+
+The British spellings in data/removals/en.txt and data/exclusions/en.txt are derived from
 VarCon, https://github.com/en-wl/wordlist. Copyright 2000-2019 by Kevin Atkinson, Copyright
 2016 by Benjamin Titze, and, for the Ispell word lists it draws on, Copyright 1993 Geoff
 Kuenning. Their permission notices are in VarCon's README:

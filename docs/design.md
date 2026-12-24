@@ -418,7 +418,8 @@ per-language config.
   evenly from every target rather than the most common, so MESDAMES and MEMSAHIB were targets
   on the same day (2026-12-23) until its whole pool, 24,800 words, was read too. A higher
   commonness bar was rejected: both are more common in subtitles than STEPLADDER and DUSTPAN.
-  Spanish `tiles` targets outside the answer pools are still unread. English entries are
+  The Spanish `tiles` pool, 10,400 words, was read the same day, and there the exclusions
+  also cover words Mexico says another way (APARCAR, PATATA, POLLERA). English entries are
   exact forms and Spanish ones stems, as in the blocklists (2026-11-20).
 - The exclusions also hold words of hatred and atrocity (NAZI, LYNCH, GENOCIDE, VIOLACIÓN):
   NAZI was a Password answer in both languages (2026-11-29 and 30). They aren't blocked,
@@ -524,9 +525,10 @@ seed and source data rebuild the same bank. No target repeats within a language.
 shuffled, though the app lays them out itself. Each day sits in its own block with one word
 per line, so a rebuilt bank diffs by eye; `make bank ARGS=-print` prints every board for review.
 
-The bank holds 260 days, through 2027-07-09: Spanish `tiles` at N=5 runs out of valid boards
-around day 264, and tripling the search effort bought only 10 more days. That's 13.9 MB, which
-a Release build decodes in about 0.5 s on the simulator. Every app update can extend it.
+The bank holds 259 days, through 2027-07-08: Spanish `tiles` at N=5 runs out of valid boards
+on day 260 (264 before its pool was read), and tripling the search effort bought only 10
+more days. That's 13.9 MB, which a Release build decodes in about 0.5 s on the simulator.
+Every app update can extend it.
 
 A rebuild never changes a day a player may have reached: saved progress is keyed by date, so a changed
 board would sit under someone's old guesses. Every day through today in the earliest time zone

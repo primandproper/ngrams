@@ -418,8 +418,8 @@ per-language config.
   evenly from every target rather than the most common, so MESDAMES and MEMSAHIB were targets
   on the same day (2026-12-23) until its whole pool, 24,800 words, was read too. A higher
   commonness bar was rejected: both are more common in subtitles than STEPLADDER and DUSTPAN.
-  Spanish `tiles` targets outside the answer pools are still unread. English entries are exact forms and Spanish ones stems, as in the
-  blocklists (2026-11-20).
+  Spanish `tiles` targets outside the answer pools are still unread. English entries are
+  exact forms and Spanish ones stems, as in the blocklists (2026-11-20).
 - The exclusions also hold words of hatred and atrocity (NAZI, LYNCH, GENOCIDE, VIOLACIÓN):
   NAZI was a Password answer in both languages (2026-11-29 and 30). They aren't blocked,
   since they're neither slurs nor swearing and finding one unprompted is the player's

@@ -103,12 +103,22 @@ class TilesGame private constructor(
     /** Hinted tiles, from the saved hints. Hints are saved as tiles; any that isn't a tile on this board is skipped. */
     private val hintedTiles: List<Int> get() = hints.mapNotNull { it.toIntOrNull() }.filter { it in puzzle.tiles.indices }
 
-    /** The tiles hints have lit whose targets are still unfound. */
-    val lit: Set<Int>
+    /**
+     * The target hints are lighting: the unfound one the oldest hint went to, or null if every hinted target has been
+     * found.
+     */
+    private val hintedTarget: Int?
         get() {
-            val solved = solvedTiles
-            return hintedTiles.filter { it !in solved }.toSet()
+            val unfound = unfoundTargets
+            return hintedTiles.firstNotNullOfOrNull { tile -> unfound.firstOrNull { tile in puzzle.targets[it] } }
         }
+
+    /**
+     * The tiles hints have lit, all from one unfound target. Progress saved when hints could spread over several
+     * targets shows one of them at a time.
+     */
+    val lit: Set<Int>
+        get() = hintedTarget?.let { hintedTiles.toSet().intersect(puzzle.targets[it].toSet()) }.orEmpty()
 
     /** Indices into the puzzle's targets of the targets still unfound, in target order. */
     val unfoundTargets: List<Int>
@@ -118,23 +128,18 @@ class TilesGame private constructor(
         }
 
     /**
-     * The tile the next hint lights. A hint keeps lighting the first unfound target already lit, in the target's own
-     * order, until all but one of its tiles are lit, so a hint never gives a target away; then it starts on the first
-     * unfound target with none lit. Null once there's nothing left to light or the board is over.
+     * The tile the next hint lights: the next one, in the target's own order, of the target being hinted, or of the
+     * first unfound target if none is. Null once that target's tiles are all lit, until it's found, or the board is
+     * over.
      */
     val nextHint: Int?
         get() {
             if (isOver) {
                 return null
             }
+            val target = hintedTarget ?: unfoundTargets.firstOrNull() ?: return null
             val lit = lit
-            val unfound = unfoundTargets
-
-            fun litCount(target: Int) = puzzle.targets[target].count { it in lit }
-            val target =
-                unfound.firstOrNull { litCount(it) > 0 && litCount(it) < puzzle.n - 1 }
-                    ?: unfound.firstOrNull { litCount(it) == 0 }
-            return target?.let { puzzle.targets[it].firstOrNull { tile -> tile !in lit } }
+            return puzzle.targets[target].firstOrNull { it !in lit }
         }
 
     /** The words solving finds: every unfound target, in target order. */

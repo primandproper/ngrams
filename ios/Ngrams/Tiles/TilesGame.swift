@@ -128,29 +128,33 @@ nonisolated struct TilesGame: Sendable {
     hints.compactMap(Int.init).filter(puzzle.tiles.indices.contains)
   }
 
-  /// The tiles hints have lit whose targets are still unfound.
-  var lit: Set<Int> {
-    let solved = solvedTiles
-    return Set(hintedTiles.filter { !solved.contains($0) })
+  /// The target hints are lighting: the unfound one the oldest hint went to, or nil if every
+  /// hinted target has been found.
+  private var hintedTarget: Int? {
+    let unfound = unfoundTargets
+    return hintedTiles.lazy.compactMap { tile in
+      unfound.first { puzzle.targets[$0].contains(tile) }
+    }.first
   }
 
-  /// The tile the next hint lights. A hint keeps lighting the first unfound target already lit,
-  /// in the target's own order, until all but one of its tiles are lit, so a hint never gives a
-  /// target away; then it starts on the first unfound target with none lit. Nil once there's
-  /// nothing left to light or the board is over.
+  /// The tiles hints have lit, all from one unfound target. Progress saved when hints could
+  /// spread over several targets shows one of them at a time.
+  var lit: Set<Int> {
+    guard let hintedTarget else {
+      return []
+    }
+    return Set(hintedTiles).intersection(puzzle.targets[hintedTarget])
+  }
+
+  /// The tile the next hint lights: the next one, in the target's own order, of the target being
+  /// hinted, or of the first unfound target if none is. Nil once that target's tiles are all lit,
+  /// until it's found, or the board is over.
   var nextHint: Int? {
-    guard !isOver else {
+    guard !isOver, let target = hintedTarget ?? unfoundTargets.first else {
       return nil
     }
     let lit = self.lit
-    let unfound = unfoundTargets
-    func litCount(_ target: Int) -> Int {
-      puzzle.targets[target].count(where: lit.contains)
-    }
-    let target =
-      unfound.first { litCount($0) > 0 && litCount($0) < puzzle.n - 1 }
-      ?? unfound.first { litCount($0) == 0 }
-    return target.flatMap { target in puzzle.targets[target].first { !lit.contains($0) } }
+    return puzzle.targets[target].first { !lit.contains($0) }
   }
 
   /// Indices into `puzzle.targets` of the targets still unfound, in target order.

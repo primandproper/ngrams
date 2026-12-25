@@ -217,9 +217,11 @@ games; the risk was accepted for an in-app label, since only the app's name is s
     its spot in the row being typed, dashed, and typing covers it; it's saved as the spot.
     Solve clears the row, types the answer, and shows it as a final row, all correct, though
     it isn't saved as a guess.
-  - `tiles`: a hint rings the next tile of an unfound target in the target's order, stopping a
-    tile short of the whole target before moving to the next one; it's saved as the tile, and
-    rings clear when their target is found. Solve builds each unfound target a tile at a time.
+  - `tiles`: a hint rings the next tile of an unfound target in the target's order, one target
+    at a time. Once all `n` of its tiles are ringed there are no more hints until it's found.
+    Hints used to stop a tile short and start on the next target, but the rings look alike, so
+    they read as one word that couldn't be spelled (2026-12-24). A hint is saved as the tile,
+    and rings clear when their target is found. Solve builds each unfound target a tile at a time.
   - `pangram`: a hint adds a chip with an unfound word's first two letters and length
     ("PL… · 6 letters"), common pangrams first, then by points; it's saved as the word, and the
     chip goes when the word is found. Solve spells common pangrams, then the highest scoring

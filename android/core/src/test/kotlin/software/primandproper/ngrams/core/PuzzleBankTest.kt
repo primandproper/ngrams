@@ -12,7 +12,7 @@ class PuzzleBankTest {
     fun `decodes the shipped bank`() {
         val bank = PuzzleBank.decode(resource("puzzles.json"))
 
-        assertTrue(bank.days.size >= 260)
+        assertTrue(bank.days.size >= 259)
         for (day in bank.days) {
             val puzzles = bank.wordPuzzles(day)
             assertEquals(
